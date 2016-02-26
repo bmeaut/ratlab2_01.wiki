@@ -4,7 +4,6 @@
 
     git remote add aut https://github.com/bmeaut/ratlab2_01.git
 
-## Misc
 ## Mit adjunk hozzá a verziókövetőhöz?
 
 A binárist nem szabad hozzáadni a verziókövetőhöz, ezért veszélyesek a következő parancsok:
@@ -52,6 +51,10 @@ A conflictok feloldása után a következő parancsokat kell kiadni:
     git add merged_file.txt
     git commit -m "merge remote implementation of Moon"
 
+## Egyéb
+
+* új branch létrehozásakor a lokális változtatások megmaradnak, nem muszáj commitolni. Ez nem igaz merge-ölésre, ekkor commitolni kell az utolsó változtatásainkat.
+
 # C++
 
 ## Inicializáló lista
@@ -87,3 +90,8 @@ public:
 };
 
 ~~~
+
+# Linux tippek
+
+* Shift+Ctrl+T-vel nyithatunk új tabot a gnome-terminálban
+
