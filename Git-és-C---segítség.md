@@ -1,8 +1,56 @@
-# Git
+# Git tippek
 
 ## Git remote hozzáadása
 
     git remote add aut https://github.com/bmeaut/ratlab2_01.git
+
+## Misc
+## Mit adjunk hozzá a verziókövetőhöz?
+
+A binárist nem szabad hozzáadni a verziókövetőhöz, ezért veszélyesek a következő parancsok:
+
+~~~
+git add .
+git add -A
+~~~
+
+## git merge
+
+A laboron egyszerű merge-öket fogunk csinálni, ezért nem szükséges mergetool használata. A szöveges fájlt megnyitva ilyesmit láthatunk (példa [innen](https://git-scm.com/docs/git-merge)):
+
+~~~
+Here are lines that are either unchanged from the common
+ancestor, or cleanly resolved because only one side changed.
+<<<<<<< yours:sample.txt
+Conflict resolution is hard;
+let's go shopping.
+=======
+Git makes conflict resolution easy.
+>>>>>>> theirs:sample.txt
+And here is another line that is cleanly resolved or unmodified.
+~~~
+
+Az első kiemelt részlet a mi fájlunkból származik:
+
+~~~
+<<<<<<< HEAD
+én kódrészletem
+=======
+~~~
+
+alatta pedig a merge-ölni kívánt branchből származó kódrészlet:
+
+~~~
+=======
+kollégáim kódrészlete
+>>>>>>> másik-branch
+~~~
+
+Kézi merge-öléskor az összes ilyen blokkot (lehetnek jóval hosszabbak) fel kell oldanunk. A végeredményben ne szerepeljenek a >>>, <<<<, ===-vel kezdődő sorok.
+A conflictok feloldása után a következő parancsokat kell kiadni:
+
+    git add merged_file.txt
+    git commit -m "merge remote implementation of Moon"
 
 # C++
 
