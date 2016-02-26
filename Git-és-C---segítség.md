@@ -80,12 +80,17 @@ public:
 class A {
     int a;
 public:
+    // egy konstruktora van az A osztálynak, 
+    // ezzel a default (paraméter nélküli) konstruktort letiltjuk
     A(int a): a{a} {}
 };
 
 class B: public A {
     int b;
 public:
+    // az ősosztálynak is hívódik valamelyik konstruktora.
+    // Ha nem mondjuk meg melyik hívódjon, a default konstruktort próbálja meghívni,
+    // azonban az nem létezik, emiatt explicit meg kell hívni egy konstruktort
     B(int a, int b): A{a}, b{b} {}
 };
 
