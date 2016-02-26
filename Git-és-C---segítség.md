@@ -65,14 +65,11 @@ A tagváltozókat inicializáló listán inicializálhatjuk:
 class A {
     int a, b, c;
 public:
+    // C++11-es inicializáló szintaktika (uniform initializer syntax)
+    // a régi ez volt: A(int x, int y, int z): a(x), b(y), c(z) {}
     A(int x, int y, int z): a{x}, b{y}, c{z} {}
 };
 
-class B {
-    double d;
-public:
-    B(int a, int b, int c, double d): A{a, b, c}, d{d} {}
-};
 ~~~
 ## Öröklés
 
