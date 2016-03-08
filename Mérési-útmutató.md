@@ -81,8 +81,153 @@ vagy globálisan (minden git repóra, ha nincs más definiálva):
 
 A következő paramétereket állítsd be:
 
-* color.ui legyen globálisan auto, ettől színes lesz a git status/diff kimenete
-* user.name a mostani repositoryra legyen a neved
-* user.email a mostani repositoryra legyen az email címed
-* push.default legyen globálisan current (ez a paraméter garantálja, hogy mindig az ugyanolyan nevű távoli branchre pusholjuk az aktuális branchet. A laboron nem fogunk pusholni, de érdemes ismerni.)
-* core.editor legyen a kedvenc parancssoros szövegszerkesztőd, ez fog megnyílni commit message-ek írására
+* `color.ui` legyen globálisan auto, ettől színes lesz a git status/diff kimenete
+* `user.name` a mostani repositoryra legyen a neved
+* `user.email` a mostani repositoryra legyen az email címed
+* `push.default` legyen globálisan current (ez a paraméter garantálja, hogy mindig az ugyanolyan nevű távoli branchre pusholjuk az aktuális branchet. A laboron nem fogunk pusholni, de érdemes ismerni.)
+* `core.editor` legyen a kedvenc parancssoros szövegszerkesztőd, ez fog megnyílni commit message-ek írására.
+
+Hozz létre egy új fájlt `task1.txt` néven és nyisd meg a kedvenc szövegszerkeszőnkkel. Írd bele a következőt:
+
+~~~
+"Do.
+Or
+do
+not.
+There
+is
+no
+try."
+ - Yoda
+~~~
+
+Commitold a fájlt a `yoda` branchre, a master maradjon üres. Érdemes minden lépés után git statust kérni.
+A csapatod többi tagja is gitet használ.
+
+- [ ] Add hozzá remote-ként a központi repositoryt (https://github.com/bmeaut/ratlab2_01.git) `aut` néven.
+
+Már más is elkezdett dolgozni a `yoda` branchen, úgyhogy ezt merge-ölni kell a saját ugyanilyen nevű branchünkbe (segítség: `git branch -a` megjeleníti az összes branchet). Sajnos kézzel kell feloldani az ellentmondást a két `task1.txt` fájl között.
+
+- [ ] Oldd fel a conflictot. A conlict feloldását szövegfájlban tedd meg, ne használj mergetoolt. A távoliak is elírtak valamit és te is elírtál valamit, a végeredmény ez legyen:
+
+~~~
+"Do
+or
+do
+not.
+There
+is
+no
+try."
+ - Yoda
+~~~
+
+- [ ] Commitold a javított fájlt a yoda-solution branchre.
+
+2. feladat: Luke barangolása (C++ ismétlés és C++11 új nyelvi elemek)
+Luke Skywalker barangol az univerzumban R2D2 társaságában. A feladatod R2D2 bugos szoftverének javítása és új funkciók implementálása.
+A jelenlegi szoftver 3D koordináták kezelésére alkalmas, így modellezi a bolygók elhelyezkedését. A bolygókat az egyszerűség kedvéért pontként kezeli.
+Válts át a planets-init branchre, ahol a jelenlegi kódot megtalálod. A program jelenleg annyit csinál, hogy az első parancssori argumentumként megkapott számú koordinátát hozza létre. Fordítsd el és futtasd.
+Fordítás:
+	g++ planets.cpp -Wall -std=c++11 -o planets
+Magyarázat:
+g++: a gcc azon változata, amely a C++ könyvtárakat linkeli a C-s könyvtárak helyett
+std=c++11: a C++11 szabvány használata. Enélkül az új nyelvi elemekre fordítási hibát kapunk
+-o coordinates: a létrehozott bináris neve
+-Wall: összes warning megjelenítése
+Sikeres fordítás esetén létrejön a coordinates futtatható állomány, amit a következő paranccsal tudsz hívni:
+	./planets 3
+A kód szervezése nagyon rossz, de ennél egy még nagyobb problémát találsz. Emiatt lehet, hogy R2D2 egy idő után C3PO szintjére süllyed és egyre lassabb lesz.
+Javítsd ki és commitold a planets-1-solution branchen.
+A solution architect úgy döntött, hogy a nyers tömbök helyett saját típust és STL tárolót kellene használni. Kivételesen te is egyetértesz vele, ezért visszaváltasz a planets-init branchra és másik megoldáson dolgozol. El is kezdett már a csoportod dolgozni a saját koordináta típus használatán, a main függvényt átírták ennek megfelelően, a többi rád vár.
+A jelenlegi állapot az aut/planets-coordinate branchen található.
+Tömb helyett válassz a kollégáid STL vectort választottak, ami a kézi memóriafelszabadítást szükségtelenné teszi. A kiírásnál két új C++11-es megoldást is használnak: range-based for és az auto kulcsszó.
+Készíts saját Coordinate típust, amely 3 dimenziós koordináták kezelésére alkalmas! Kell-e destruktort írni? Miért?
+A típus lehet ún. POD (plain old data) típus, tehát C stílusú struktúra (struct vagy class csak publikus adattagokkal).
+Az osztály mellé definiálj kiíróoperátort! A << operátort csak az osztályon kívül tudod definiálni. Miért?
+Ha privátként definiáltad a koordinátákat, akkor szükséged lesz egy friend deklarációra a Coordinate osztályban.
+A megoldást commitold a planets-coordinates-solution branchre.
+Smart pointerek
+Nyers pointerek használata rengeteg nehezen észrevehető hibalehetőséget hordoz magában. Az egyik hibalehetőség a memóriaszivárgás, egy másik hibalehetőség a pointerrel visszatérő függvények kezelése. A pointerrel visszatérő függvények használatakor felmerül a kérdés, hogy ki felelős a memóriaterület felszabadításáért, vagyis ki a tulajdonosa az objektumnak (tulajdonos szemantika).
+Ezekre a problémákra nyújtanak megoldást az okos pointerek (smart pointer). A régi auto_ptr-t az új szabvány három pointerrel helyettesíti, a unique_ptr-rel, shared_ptr-rel és a weak_ptr-rel.
+Közös tulajdonságuk, hogy egy nyers pointert tartalmaznak, és operátor túlterheléssel a pointereknél megszokott műveletek egy része elérhető: dereferálhatóak (*, illetve -> operátorok). Mivel csak egy objektumra mutathat, tömbre nem, a pointer aritmetika tiltott.
+Szinte mindig preferált valamilyen smart pointer használata nyers pointerek helyett.
+std::unique_ptr
+A unique_ptr birtokolja a rá bízott objektumot (tulajdonos szemantika). Egy pointert pontosan egy unique_ptr birtokolhat, ezért a unique_ptr nem másolható (viszont move operator=-je van, de erre a laboron nem térünk ki). A unique_ptr megszűnésekor a rá bízott memória felszabadul. Mivel a unique_ptr-t általában a stacken hozzuk létre (tehát nem new hívással), pontosan tudjuk, hogy mikor fog megszűnni: a blokk végén vagy kivétel keletkezésekor. Ezt használja ki a RAII elv, amiről lejjebb szó esik.
+std::shared_ptr és std::weak_ptr
+A shared_ptr a unique_ptr-rel szemben nem egyedül birtokolja a nyers pointert, hanem egy vagy több shared_ptr osztozik és akkor szabadul fel a memóriaterület, ha az utolsó shared_ptr is megszűnik. Ezt az ún. referenciaszámlálással oldja meg, tehát a memóriaterület mellett létezik egy számláló, ami számon tartja, hogy éppen hány shared_ptr hivatkozik az adott memóriaterületre. Akkor hívódik a destruktor, amikor ez a számláló nullára csökken.
+A weak_ptr olyan hivatkozás egy shared_ptr-ek által birtokolt területre, ami nem növeli a referenciaszámláló értékét. A weak_ptr kiürül (nullptr-ré változik), ha az általa mutatott területre megszűnik minden shared_ptr.
+A smart pointerek használatáról itt olvashatsz bővebben: http://bmeaut.github.io/snippets/snippets/0121_Cpp11Ptr/0121_Cpp11Ptr.html
+Resource Allocation is Initialization
+C++-ban mindig tudjuk, hogy pontosan mikor szűnik meg egy objektum vagyis mikor hívódik a destruktora. Stacken lévő változó esetén akkor hívódik a destruktor, amikor a változó kimegy a scope-ból, vagyis a függvény végén, a {}-vel határolt blokk végén vagy kivétel keletkezésekor a stack visszacsévélésével (stack unwinding).
+A dinamikusan foglalt (new) objektumok esetén magunknak kell hívni a destruktort a delete operátorral.
+Ezt a determinisztikusságot kihasználva nem csak a memóriakezelést bízhatjuk a destruktorra, hanem bármilyen más feladatot, pl. fájlok bezárását, tetszőleges erőforrás felszabadítását stb.
+Ekkor az erőforrás automatikusan bezáródik, amikor az érte felelős objektum destruktora hívódik, és ezt magunk időzíthetjük (ellentétben a garbage collectoros nyelvekkel).
+Ezt az elvet hívják RAII-nak (Resource Allocation is Initialization). Az elnevezés nem szerencsés, hiszen a destruktoron van a hangsúly. Ezt maga Bjarne Stroustrup is beismeri, de már késő: https://youtu.be/nesCaocNjtQ?t=5438
+Bolygók tárolása
+Luke elégedetlen a nyers koordináták tárolásával, és szeretné a bolyókat névvel ellátni. Hozz létre egy Planet típust, aminek a középpontján kívül neve is van. A nevet érdemes std::stringben tárolni. Öröklést vagy kompozíciót érdemes alkalmazni? Gondolj arra, hogy mi lenne, ha nem 3 dimenzióban dolgoznánk, hanem 2 dimenzióban. Vagy Descartes koordináták helyett polárkoordinátákat használnánk.  Praktikus-e a Planet osztályba “beledrótozni” a koordináták tulajdonságait?
+Készíts kiíró operátort, ami az alábbi formátumban írja ki a Bolygót. Érdemes-e újsort írni a kiírás végén?
+	Naboo {1,2,3.4}
+Hold típus
+Készíts egy Moon típust, ami olyan, mint a Planet, csak tárolja azt a bolygót, amelyik körül kering. Segítségképpen készíts előtte osztálydiagramot.
+Tudjuk, hogy egy bolygó addig nem szűnik meg, amíg legalább egy holdja van. Smart pointerekre hogyan “fordítanád le” ezt? Használd a megfelelő smart pointert a Moon osztályban. 
+Az Alderaan felrobbantása után a lázadók csapatai megegyeztek abban, hogy egy bolygó elpusztulásakor automatikusan küldenek egy broadcast üzenetet, ami értesíti a közeli állomásokat.
+Készíts destruktort a Moonnak és a Planetnek is, ami kiírja a standard outputra, hogy melyik bolygó pusztult el:
+	Planet [Alderaan] destroyed.
+vagy:
+	Moon [Chenini] destroyed.
+Mire kell figyelni a Planet destruktoránál?
+Figyeld meg, hogy mikor hívódik a destruktor. Mi történik, ha pl. egy ciklusban deklarálsz egy bolygót?
+Készíts kiíró operátort, ami a következő formátumban írja ki a Holdat:
+	Chenini {3,4,5}, moon of Tatooine
+Kerüld a kódismétlést.
+A main függvényt még ne írd át. A mostani kódodat commitold a változtatásokat a planets-moons-solution branchre.
+Bolygók beolvasása fájlból
+A kollégáid már elkezdték használni a Planet és a Moon típusokat, a kódot az aut/planets-readfile branchre commitolták. 
+
+Készítettek egy readPlanetsAndMoons függvényt, ami fájlból olvassa a bolygókat és a holdakat és egy heterogén kollekciót készít. A kódjukat a planets-readfile branchre commitolták, ezt kell merge-ölni a jelenlegi branchedre. A conflictot szükség esetén kézzel oldd fel.
+A main függvényben találsz egy példát RAII használatára. Miért érdemes ebben az esetben RAII-t használni?
+Fordítsd le a programot. Sajnos futtatni nem tudod, mert hiányzik a bolygókat leíró fájl. Egy harmadik csapat programozó készített már egy planets.txt-t, amit az aut/planets_txt branch utolsó commitjában adtak hozzá. 
+A git cherry-pick paranccsal ezt a commitot hozd át a jelenlegi branchre!
+Most már ki tudod próbálni a programot a planets.txt állománnyal.
+	./planets planets.txt
+Mi történik, ha kivétel keletkezik a bolygó hozzáadásakor (push_back)? A megoldást csomagoljuk inkább egy új osztályba.
+Útvonal típus
+R2D2 bolygók és holdak közti szakaszookkal definiálja az útvonalat, amit neked egy osztályba kell csomagolnod (Route).
+A readPlanetsFromFile függvényben használt heterogén kollekcióhoz hasonló adatszerkezetet érdemes választani, de lehetőleg new/delete nélkül. Milyen smart pointert alkalmaznál? Gondolj arra, hogy egy bolygó addig nem szűnik meg, amíg legalább egy útvonalnak része.
+Kell-e destruktort írni a Route osztályhoz?
+Készíts egy getRouteLength függvént. Az sqrt használatához linkelned kell a math könyvtárat, amit az -lm opcióval tehetsz meg:
+	g++ planets.cpp -Wall -std=c++11 -lm -o planets
+A Route osztályt úgy tervezte meg a solution architect, hogy üresen jön létre és egyesével kell hozzáadni a bolygókat az addPlanet függvénnyel. Az útvonalak titkosak, véletlenül sem szeretnék, hogy másolat készüljön róluk.
+C++11 előtt ezt úgy oldották meg, hogy a másoló konstruktort privátként definiálták, ezzel letiltva a fordító által generált másoló konstruktort. A privát másoló konstruktort kívülről nem lehetett véletlenül meghívni. C++11-ben le lehet explicit tiltani a fordító által generált függvényeket:
+	MyClass(const MyClass&) = delete;
+Tiltsd le a másoló konstruktorát a Route osztálynak!
+Készíts egy readRoute függvént, ami a planets.txt-vel azonos formátumú fájlból olvas be bolygókat. Commitold a megoldást a planets-readroute branchre.
+Most írd át olyanra a read függvényt, hogy holdakat is be tudjon olvasni. A fájlformátum megváltozik:
+az 1. sor megmondja, hogy hány bolygó lesz összesen
+a többi sor első karaktere M vagy P, ami azt jelöli, hogy hold (Moon) vagy bolygó (Planet), utána következnek mezők: name, x, y, z, majd Moon esetén annak a bolygónak az indexe, ami körül kering. Az index mindenképp már beolvasott bolygóra fog utalni. Figyelj arra, hogy a Route nem biztos, hogy üres, amikor a függvény az olvasást kezdi.
+Mivel a változtatás nem backward-kompatibilis, git taggel jelezd ezt egyértelműen.
+Kell-e változtatni a Route osztály tárolóján? Ha jól csináltad, nem kell.
+Merge-öld az aut/moons_txt branchet, aminek hatására megjelenik a moons.txt állomány a planets könyvtárban.
+Azt tapasztljuk, hogy kiíráskor a holdak is bolygóként íródnak ki. Miért lehet ez?
+Oldjuk meg a problémát az informatika alaptételével, vagyis “minden probléma megoldható plusz egy indirekcióval”. Adj hozzá print metódusokat a Planet és a Moon osztályokhoz, a kiíróoperátorok pedig ezeket hívhatják. Egyáltalán szükség van-e két kiíróoperátorra?
+A végső megoldást commitold a planets-final branchre.
+
+3. feladat: git branch gráf
+Rajzold le a mérés során keletkezett git branch gráfot egy papírra és a mérésvezetőnek mutasd be.
+Kiegészítő mérési feladatok
+Az alábbi mérési feladatok már nem kötelezőek, de teljesítésük erősen ajánlott a minél mélyebb tapasztalatszerzés érdekében. 
+Rendezd a Route bolygóit:
+1. név szerint
+2. origótól vett távolság szerint.
+A rendezéshez használd az std::sort függvényt, aminek 3. paramétere legyen a megfelelő lambda kifejezés.
+Írd ki a rendezett bolygókat range-based for ciklussal.
+Kiskérdések
+A mérés elején feltett kiskérdések az alábbiakhoz hasonlóak lesznek, de nem csak pontosan ezek lehetnek.
+Mi az a staging?
+Mi az auto kulcsszó és mire használható?
+Mik a lambda függvények és mikor érdemes őket használni?
+Mi a különbség a shared_ptr és a unique_ptr között?
+Mikor hívódik a destruktor? Legalább három esetet sorolj fel!
+Mi az a tulajdonos szemantika?
+Nevezz meg 3 C++11 nyelvi elemet!
