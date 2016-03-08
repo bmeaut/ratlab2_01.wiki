@@ -55,3 +55,13 @@ VMWare Playert teljes Full Screen módba kell kapcsolni a felső ikonsorban. Ut�
 A forráskód írásához a Geany nevű IDE-t fogjuk használni. A C++11-re elvileg fel van készítve, ha mégsem, akkor így lehet beállítani:
 
 Build/Set Build Commands, Compile és Build sorokba a Command mezőt ki kell egészíteni az `std=c++11` flaggel.
+
+Terminálban fogjuk futtatni a kódot, illetve a gitet is innen használjuk.
+
+TODO terminál indítása
+
+## 1. feladat: git ismétlés
+
+Linux rendszereken minden felhasználónak van egy saját mappája a `/home` könyvtárban. A `cd` parancs paraméter nélküli hívása az aktuális user home-jába lép.
+
+- [ ] Hozz létre egy új mappát alkfejl (`mkdir alkfejl`) néven a home könyvtáradba.
