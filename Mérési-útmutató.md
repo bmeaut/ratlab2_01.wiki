@@ -41,3 +41,9 @@ A mérés során egy újonnan létrehozott git repositoryban fogtok dolgozni. A 
 1. a mérési útmutatóban szereplő kérdésekre válaszok.
 
 A git repositoryt és a jegyzőkönyvet egy .zip fájlba csomagolva az AUT portálra kell feltölteni.
+
+A mérést egy virtuális gépen végezzük, amin a Lubuntu nevű Linux disztribúció fut. A virtuális gépet [így lehet elindítani](https://github.com/bmeaut/ratlab2_01/wiki/Linux-setup#virtu%C3%A1lis-g%C3%A9p-ind%C3%ADt%C3%A1sa).
+
+A virtuális gépet teljes képernyőre lehet állítani [így](https://github.com/bmeaut/ratlab2_01/wiki/Linux-setup#virtu%C3%A1lis-g%C3%A9p-teljes-k%C3%A9perny%C5%91re-%C3%A1ll%C3%ADt%C3%A1sa)
+
+A forráskód írásához a Geany nevű IDE-t fogjuk használni. A C++11-re elvileg fel van készítve, ha mégsem, akkor [így lehet beállítani](https://github.com/bmeaut/ratlab2_01/wiki/Linux-setup#geany-be%C3%A1ll%C3%ADt%C3%A1sa-c11-re).
