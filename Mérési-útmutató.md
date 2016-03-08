@@ -3,6 +3,14 @@
 
 [2. feladat](#2-feladat)
 
+[3. feladat](#3-feladat)
+
+[4. feladat](#4-feladat)
+
+[5. feladat](#5-feladat) (kiegészítő feladat)
+
+[6. feladat](#6-feladat) (kiegészítő feladat)
+
 # A mérés célja
 
 A mérés célja az Alkalmazásfejlesztés c. tárgy során megismert git, valamint a C++11 új nyelvei elemeinek gyakorlása.
@@ -212,70 +220,134 @@ Ekkor az erőforrás automatikusan bezáródik, amikor az érte felelős objektu
 
 Ezt az elvet hívják RAII-nak (Resource Allocation is Initialization). Az elnevezés nem szerencsés, hiszen a destruktoron van a hangsúly. Ezt maga Bjarne Stroustrup is [beismeri, de már késő](https://youtu.be/nesCaocNjtQ?t=5438)
 
+## 3. feladat
 Bolygók tárolása
-Luke elégedetlen a nyers koordináták tárolásával, és szeretné a bolyókat névvel ellátni. Hozz létre egy Planet típust, aminek a középpontján kívül neve is van. A nevet érdemes std::stringben tárolni. Öröklést vagy kompozíciót érdemes alkalmazni? Gondolj arra, hogy mi lenne, ha nem 3 dimenzióban dolgoznánk, hanem 2 dimenzióban. Vagy Descartes koordináták helyett polárkoordinátákat használnánk.  Praktikus-e a Planet osztályba “beledrótozni” a koordináták tulajdonságait?
-Készíts kiíró operátort, ami az alábbi formátumban írja ki a Bolygót. Érdemes-e újsort írni a kiírás végén?
-	Naboo {1,2,3.4}
-Hold típus
-Készíts egy Moon típust, ami olyan, mint a Planet, csak tárolja azt a bolygót, amelyik körül kering. Segítségképpen készíts előtte osztálydiagramot.
-Tudjuk, hogy egy bolygó addig nem szűnik meg, amíg legalább egy holdja van. Smart pointerekre hogyan “fordítanád le” ezt? Használd a megfelelő smart pointert a Moon osztályban. 
+
+Luke elégedetlen a nyers koordináták tárolásával, és szeretné a bolyókat névvel ellátni.
+
+- [ ] Hozz létre egy `Planet` típust, aminek a középpontján kívül neve is van. A nevet érdemes std::stringben tárolni.
+- [ ] Öröklést vagy kompozíciót érdemes alkalmazni? Gondolj arra, hogy mi lenne, ha nem 3 dimenzióban dolgoznánk, hanem 2 dimenzióban. Vagy Descartes koordináták helyett polárkoordinátákat használnánk.  Praktikus-e a Planet osztályba “beledrótozni” a koordináták tulajdonságait?
+
+- [ ] Készíts kiíró operátort, ami az alábbi formátumban írja ki a Bolygót.
+    
+    Naboo {1,2,3.4}
+
+- [ ] Érdemes-e újsort írni a kiírás végén?
+
+### Hold típus
+
+- [ ] Készíts egy Moon típust, ami olyan, mint a Planet, csak tárolja azt a bolygót, amelyik körül kering. Segítségképpen készíts előtte osztálydiagramot.
+
+Tudjuk, hogy egy bolygó addig nem szűnik meg, amíg legalább egy holdja van.
+
+- [ ] Smart pointerekre hogyan “fordítanád le” ezt? Használd a megfelelő smart pointert a Moon osztályban.
+
 Az Alderaan felrobbantása után a lázadók csapatai megegyeztek abban, hogy egy bolygó elpusztulásakor automatikusan küldenek egy broadcast üzenetet, ami értesíti a közeli állomásokat.
-Készíts destruktort a Moonnak és a Planetnek is, ami kiírja a standard outputra, hogy melyik bolygó pusztult el:
-	Planet [Alderaan] destroyed.
+
+- [ ] Készíts destruktort a Moonnak és a Planetnek is, ami kiírja a standard outputra, hogy melyik bolygó pusztult el:
+
+    Planet [Alderaan] destroyed.
+
 vagy:
-	Moon [Chenini] destroyed.
-Mire kell figyelni a Planet destruktoránál?
+
+    Moon [Chenini] destroyed.
+
+- [ ] Mire kell figyelni a Planet destruktoránál?
+
 Figyeld meg, hogy mikor hívódik a destruktor. Mi történik, ha pl. egy ciklusban deklarálsz egy bolygót?
-Készíts kiíró operátort, ami a következő formátumban írja ki a Holdat:
-	Chenini {3,4,5}, moon of Tatooine
-Kerüld a kódismétlést.
-A main függvényt még ne írd át. A mostani kódodat commitold a változtatásokat a planets-moons-solution branchre.
+
+- [ ] Készíts kiíró operátort, ami a következő formátumban írja ki a Holdat (kerüld a kódismétlést):
+
+    Chenini {3,4,5}, moon of Tatooine
+
+A main függvényt még ne írd át.
+
+- [ ] A mostani kódodat commitold a változtatásokat a `planets-moons-solution` branchre.
+
+## 4. feladat
 Bolygók beolvasása fájlból
-A kollégáid már elkezdték használni a Planet és a Moon típusokat, a kódot az aut/planets-readfile branchre commitolták. 
 
-Készítettek egy readPlanetsAndMoons függvényt, ami fájlból olvassa a bolygókat és a holdakat és egy heterogén kollekciót készít. A kódjukat a planets-readfile branchre commitolták, ezt kell merge-ölni a jelenlegi branchedre. A conflictot szükség esetén kézzel oldd fel.
-A main függvényben találsz egy példát RAII használatára. Miért érdemes ebben az esetben RAII-t használni?
-Fordítsd le a programot. Sajnos futtatni nem tudod, mert hiányzik a bolygókat leíró fájl. Egy harmadik csapat programozó készített már egy planets.txt-t, amit az aut/planets_txt branch utolsó commitjában adtak hozzá. 
-A git cherry-pick paranccsal ezt a commitot hozd át a jelenlegi branchre!
+A kollégáid már elkezdték használni a Planet és a Moon típusokat.
+Készítettek egy `readPlanetsAndMoons` függvényt, ami fájlból olvassa a bolygókat és a holdakat és egy heterogén kollekciót készít. A kódjukat a `planets-readfile` branchre commitolták, ezt kell merge-ölni a jelenlegi branchedre. 
+
+- [ ] Merge-öld a `planets-readfile` branchet és a conflictot szükség esetén kézzel oldd fel.
+
+A main függvényben találsz egy példát RAII használatára.
+
+- [ ] Miért érdemes ebben az esetben RAII-t használni?
+
+Fordítsd le a programot. Sajnos futtatni nem tudod, mert hiányzik a bolygókat leíró fájl. Egy harmadik csapat programozó készített már egy `planets.txt`-t, amit az `aut/planets_txt` branch utolsó commitjában adtak hozzá. 
+
+- [ ] A git cherry-pick paranccsal ezt a commitot hozd át a jelenlegi branchre.
+
 Most már ki tudod próbálni a programot a planets.txt állománnyal.
-	./planets planets.txt
-Mi történik, ha kivétel keletkezik a bolygó hozzáadásakor (push_back)? A megoldást csomagoljuk inkább egy új osztályba.
-Útvonal típus
-R2D2 bolygók és holdak közti szakaszookkal definiálja az útvonalat, amit neked egy osztályba kell csomagolnod (Route).
-A readPlanetsFromFile függvényben használt heterogén kollekcióhoz hasonló adatszerkezetet érdemes választani, de lehetőleg new/delete nélkül. Milyen smart pointert alkalmaznál? Gondolj arra, hogy egy bolygó addig nem szűnik meg, amíg legalább egy útvonalnak része.
-Kell-e destruktort írni a Route osztályhoz?
-Készíts egy getRouteLength függvént. Az sqrt használatához linkelned kell a math könyvtárat, amit az -lm opcióval tehetsz meg:
-	g++ planets.cpp -Wall -std=c++11 -lm -o planets
-A Route osztályt úgy tervezte meg a solution architect, hogy üresen jön létre és egyesével kell hozzáadni a bolygókat az addPlanet függvénnyel. Az útvonalak titkosak, véletlenül sem szeretnék, hogy másolat készüljön róluk.
-C++11 előtt ezt úgy oldották meg, hogy a másoló konstruktort privátként definiálták, ezzel letiltva a fordító által generált másoló konstruktort. A privát másoló konstruktort kívülről nem lehetett véletlenül meghívni. C++11-ben le lehet explicit tiltani a fordító által generált függvényeket:
-	MyClass(const MyClass&) = delete;
-Tiltsd le a másoló konstruktorát a Route osztálynak!
-Készíts egy readRoute függvént, ami a planets.txt-vel azonos formátumú fájlból olvas be bolygókat. Commitold a megoldást a planets-readroute branchre.
-Most írd át olyanra a read függvényt, hogy holdakat is be tudjon olvasni. A fájlformátum megváltozik:
-az 1. sor megmondja, hogy hány bolygó lesz összesen
-a többi sor első karaktere M vagy P, ami azt jelöli, hogy hold (Moon) vagy bolygó (Planet), utána következnek mezők: name, x, y, z, majd Moon esetén annak a bolygónak az indexe, ami körül kering. Az index mindenképp már beolvasott bolygóra fog utalni. Figyelj arra, hogy a Route nem biztos, hogy üres, amikor a függvény az olvasást kezdi.
-Mivel a változtatás nem backward-kompatibilis, git taggel jelezd ezt egyértelműen.
-Kell-e változtatni a Route osztály tárolóján? Ha jól csináltad, nem kell.
-Merge-öld az aut/moons_txt branchet, aminek hatására megjelenik a moons.txt állomány a planets könyvtárban.
-Azt tapasztljuk, hogy kiíráskor a holdak is bolygóként íródnak ki. Miért lehet ez?
-Oldjuk meg a problémát az informatika alaptételével, vagyis “minden probléma megoldható plusz egy indirekcióval”. Adj hozzá print metódusokat a Planet és a Moon osztályokhoz, a kiíróoperátorok pedig ezeket hívhatják. Egyáltalán szükség van-e két kiíróoperátorra?
-A végső megoldást commitold a planets-final branchre.
 
-3. feladat: git branch gráf
-Rajzold le a mérés során keletkezett git branch gráfot egy papírra és a mérésvezetőnek mutasd be.
-Kiegészítő mérési feladatok
+    ./planets planets.txt
+
+- [ ] Mi történik, ha kivétel keletkezik a bolygó hozzáadásakor (push_back)? A megoldást csomagoljuk inkább egy új osztályba.
+
+# Kiegészítő mérési feladatok
+
 Az alábbi mérési feladatok már nem kötelezőek, de teljesítésük erősen ajánlott a minél mélyebb tapasztalatszerzés érdekében. 
+
+## 5. feladat
+Útvonal típus
+
+R2D2 bolygók és holdak közti szakaszokkal definiálja az útvonalat, amit neked egy osztályba kell csomagolnod (`Route`).
+A `readPlanetsFromFile` függvényben használt heterogén kollekcióhoz hasonló adatszerkezetet érdemes választani, de lehetőleg new/delete nélkül.
+
+- [ ] Milyen smart pointert alkalmaznál? Gondolj arra, hogy egy bolygó addig nem szűnik meg, amíg legalább egy útvonalnak része.
+- [ ] Kell-e destruktort írni a Route osztályhoz?
+
+- [ ] Készíts egy getRouteLength függvényt. Az sqrt használatához linkelned kell a math könyvtárat (a Geany automatikusan megteszi), amit az `-lm` opcióval tehetsz meg:
+
+    g++ planets.cpp -Wall -std=c++11 -lm -o planets
+
+A Route osztályt úgy tervezte meg a solution architect, hogy üresen jön létre és egyesével kell hozzáadni a bolygókat az `addPlanet` függvénnyel. Az útvonalak titkosak, véletlenül sem szeretnék, hogy másolat készüljön róluk.
+C++11 előtt ezt úgy oldották meg, hogy a másoló konstruktort privátként definiálták, ezzel letiltva a fordító által generált másoló konstruktort. A privát másoló konstruktort kívülről nem lehetett véletlenül meghívni. C++11-ben le lehet explicit tiltani a fordító által generált függvényeket:
+
+    MyClass(const MyClass&) = delete;
+
+- [ ] Tiltsd le a másoló konstruktorát a Route osztálynak!
+
+- [ ] Készíts egy `readRoute` függvént, ami a planets.txt-vel azonos formátumú fájlból olvas be bolygókat. Commitold a megoldást a `planets-readroute` branchre.
+
+- [ ] Most írd át olyanra a read függvényt, hogy holdakat is be tudjon olvasni.
+
+A fájlformátum megváltozik:
+
+* az 1. sor megmondja, hogy hány bolygó lesz összesen
+* a többi sor első karaktere M vagy P, ami azt jelöli, hogy hold (Moon) vagy bolygó (Planet), utána következnek mezők: name, x, y, z, majd Moon esetén annak a bolygónak az indexe, ami körül kering. Az index mindenképp már beolvasott bolygóra fog utalni.
+
+Figyelj arra, hogy a Route nem biztos, hogy üres, amikor a függvény az olvasást kezdi.
+
+- [ ] Merge-öld az `aut/moons_txt` branchet, aminek hatására megjelenik a moons.txt állomány a planets könyvtárban.
+- [ ] Kell-e változtatni a Route osztály tárolóján? Ha jól csináltad, nem kell.
+
+- [ ] Commitold a változtatásaidat a`planets-readmoon` branch-re. Mivel a változtatás nem backward-kompatibilis, git taggel jelezd ezt egyértelműen.
+
+- [ ] Azt tapasztljuk, hogy kiíráskor a holdak is bolygóként íródnak ki. Miért lehet ez?
+- [ ] Oldjuk meg a problémát az informatika alaptételével, vagyis "minden probléma megoldható plusz egy indirekcióval". Adj hozzá print metódusokat a Planet és a Moon osztályokhoz, a kiíróoperátorok pedig ezeket hívhatják. Egyáltalán szükség van-e két kiíróoperátorra?
+
+- [ ] A végső megoldást commitold a planets-final branchre.
+
+## 6. feladat
+Lambda függvények gyakorlása
+
 Rendezd a Route bolygóit:
 1. név szerint
-2. origótól vett távolság szerint.
+1. origótól vett távolság szerint.
+
 A rendezéshez használd az std::sort függvényt, aminek 3. paramétere legyen a megfelelő lambda kifejezés.
 Írd ki a rendezett bolygókat range-based for ciklussal.
-Kiskérdések
+
+# Kiskérdések
+
 A mérés elején feltett kiskérdések az alábbiakhoz hasonlóak lesznek, de nem csak pontosan ezek lehetnek.
-Mi az a staging?
-Mi az auto kulcsszó és mire használható?
-Mik a lambda függvények és mikor érdemes őket használni?
-Mi a különbség a shared_ptr és a unique_ptr között?
-Mikor hívódik a destruktor? Legalább három esetet sorolj fel!
-Mi az a tulajdonos szemantika?
-Nevezz meg 3 C++11 nyelvi elemet!
+1. Mi az a staging?
+1. Mi az auto kulcsszó és mire használható?
+1. Mik a lambda függvények és mikor érdemes őket használni?
+1. Mi a különbség a shared_ptr és a unique_ptr között?
+1. Mikor hívódik a destruktor? Legalább három esetet sorolj fel!
+1. Mi az a tulajdonos szemantika?
+1. Nevezz meg 3 C++11 nyelvi elemet!
