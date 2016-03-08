@@ -42,8 +42,16 @@ A mérés során egy újonnan létrehozott git repositoryban fogtok dolgozni. A 
 
 A git repositoryt és a jegyzőkönyvet egy .zip fájlba csomagolva az AUT portálra kell feltölteni.
 
-A mérést egy virtuális gépen végezzük, amin a Lubuntu nevű Linux disztribúció fut. A virtuális gépet [így lehet elindítani](https://github.com/bmeaut/ratlab2_01/wiki/Linux-setup#virtu%C3%A1lis-g%C3%A9p-ind%C3%ADt%C3%A1sa).
+A mérést egy virtuális gépen végezzük, amin a Lubuntu nevű Linux disztribúció fut. A virtuális gép indítása:
 
-A virtuális gépet teljes képernyőre lehet állítani [így](https://github.com/bmeaut/ratlab2_01/wiki/Linux-setup#virtu%C3%A1lis-g%C3%A9p-teljes-k%C3%A9perny%C5%91re-%C3%A1ll%C3%ADt%C3%A1sa)
+1. VMWare Player indítása
+1. Linux image kikeresése (`D:\Users\VPCImages\`)
+1. Zöld play gomb megnyomása (ha kérdezi, hogy másoltuk vagy áthelyeztük az image-et, akkor a másolást kell választani)
 
-A forráskód írásához a Geany nevű IDE-t fogjuk használni. A C++11-re elvileg fel van készítve, ha mégsem, akkor [így lehet beállítani](https://github.com/bmeaut/ratlab2_01/wiki/Linux-setup#geany-be%C3%A1ll%C3%ADt%C3%A1sa-c11-re).
+A virtuális gépet teljes képernyőre lehet állítani:
+
+VMWare Playert teljes Full Screen módba kell kapcsolni a felső ikonsorban. Utána a Linux start menüjérében a Preferences/Monitor Settings-et kiválasztva 1280x1024-es felbontást kell választani.
+
+A forráskód írásához a Geany nevű IDE-t fogjuk használni. A C++11-re elvileg fel van készítve, ha mégsem, akkor így lehet beállítani:
+
+Build/Set Build Commands, Compile és Build sorokba a Command mezőt ki kell egészíteni az `std=c++11` flaggel.
