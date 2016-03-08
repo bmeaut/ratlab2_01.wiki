@@ -32,6 +32,7 @@ int main() {
 # Kötelező mérési feladatok
 
 Az alábbiak a mérésen kötelezően elvégzendő feladatok. Utána természetesen nagyon örülünk, ha a kiegészítő feladatok közül is elkészítesz néhányat.
+A kérdések és a megoldandó feladatok task-list jellegűen vannak kiemelve. Nem kell bekattintani (nem is lehet).
 
 ## A környezet és a mérés leadása
 
@@ -62,6 +63,26 @@ TODO terminál indítása
 
 ## 1. feladat: git ismétlés
 
-Linux rendszereken minden felhasználónak van egy saját mappája a `/home` könyvtárban. A `cd` parancs paraméter nélküli hívása az aktuális user home-jába lép.
+Linux rendszereken minden felhasználónak van egy saját mappája a `/home` könyvtárban. A `cd` parancs paraméter nélküli hívása az aktuális user home-jába léphetünk.
 
-- [ ] Hozz létre egy új mappát alkfejl (`mkdir alkfejl`) néven a home könyvtáradba.
+- [ ] Hozz létre egy új mappát alkfejl (`mkdir alkfejl`) néven a home könyvtáradba. Inicializálj egy üres git repót.
+
+A következő lépés a git konfigurálása. Minden opciót megadhatunk globális vagy repository-szinten a `--global` kapcsoló elhagyásával. A paraméterek állításának szintaxisa a következő:
+
+    git config [--global] <paraméter neve> <paraméter értéke>
+
+Pl. a `user.name` állítása:
+
+    git config user.name "Jakab Gipsz"
+
+vagy globálisan (minden git repóra, ha nincs más definiálva):
+
+    git config --global user.name "Jakab Gipsz"
+
+A következő paramétereket állítsd be:
+
+* color.ui legyen globálisan auto, ettől színes lesz a git status/diff kimenete
+* user.name a mostani repositoryra legyen a neved
+* user.email a mostani repositoryra legyen az email címed
+* push.default legyen globálisan current (ez a paraméter garantálja, hogy mindig az ugyanolyan nevű távoli branchre pusholjuk az aktuális branchet. A laboron nem fogunk pusholni, de érdemes ismerni.)
+* core.editor legyen a kedvenc parancssoros szövegszerkesztőd, ez fog megnyílni commit message-ek írására
