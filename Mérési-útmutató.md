@@ -344,6 +344,7 @@ A rendezéshez használd az std::sort függvényt, aminek 3. paramétere legyen 
 # Kiskérdések
 
 A mérés elején feltett kiskérdések az alábbiakhoz hasonlóak lesznek, de nem csak pontosan ezek lehetnek.
+
 1. Mi az a staging?
 1. Mi az auto kulcsszó és mire használható?
 1. Mik a lambda függvények és mikor érdemes őket használni?
