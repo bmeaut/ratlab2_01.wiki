@@ -1,5 +1,6 @@
 # Tartalom
-[1. feladat](#1-feladat-git-ismétlés)
+[1. feladat](#1-feladat)
+[2. feladat](#2-feladat)
 
 # A mérés célja
 
@@ -64,7 +65,7 @@ Terminálban fogjuk futtatni a kódot, illetve a gitet is innen használjuk.
 
 TODO terminál indítása
 
-## 1. feladat: git ismétlés
+## 1. feladat
 
 Linux rendszereken minden felhasználónak van egy saját mappája a `/home` könyvtárban. A `cd` parancs paraméter nélküli hívása az aktuális user home-jába léphetünk.
 
@@ -127,7 +128,9 @@ try."
 
 - [ ] Commitold a javított fájlt a yoda-solution branchre.
 
-2. feladat: Luke barangolása (C++ ismétlés és C++11 új nyelvi elemek)
+## 2. feladat
+Luke barangolása (C++ ismétlés és C++11 új nyelvi elemek)
+
 Luke Skywalker barangol az univerzumban R2D2 társaságában. A feladatod R2D2 bugos szoftverének javítása és új funkciók implementálása.
 A jelenlegi szoftver 3D koordináták kezelésére alkalmas, így modellezi a bolygók elhelyezkedését. A bolygókat az egyszerűség kedvéért pontként kezeli.
 Válts át a planets-init branchre, ahol a jelenlegi kódot megtalálod. A program jelenleg annyit csinál, hogy az első parancssori argumentumként megkapott számú koordinátát hozza létre. Fordítsd el és futtasd.
