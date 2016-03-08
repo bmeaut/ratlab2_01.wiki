@@ -1,3 +1,6 @@
+# Tartalom
+[1. feladat](#1-feladat-git-ismétlés)
+
 # A mérés célja
 
 A mérés célja az Alkalmazásfejlesztés c. tárgy során megismert git, valamint a C++11 új nyelvei elemeinek gyakorlása.
