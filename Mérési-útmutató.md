@@ -1,5 +1,6 @@
 # Tartalom
 [1. feladat](#1-feladat)
+
 [2. feladat](#2-feladat)
 
 # A mérés célja
@@ -133,43 +134,84 @@ Luke barangolása (C++ ismétlés és C++11 új nyelvi elemek)
 
 Luke Skywalker barangol az univerzumban R2D2 társaságában. A feladatod R2D2 bugos szoftverének javítása és új funkciók implementálása.
 A jelenlegi szoftver 3D koordináták kezelésére alkalmas, így modellezi a bolygók elhelyezkedését. A bolygókat az egyszerűség kedvéért pontként kezeli.
-Válts át a planets-init branchre, ahol a jelenlegi kódot megtalálod. A program jelenleg annyit csinál, hogy az első parancssori argumentumként megkapott számú koordinátát hozza létre. Fordítsd el és futtasd.
-Fordítás:
-	g++ planets.cpp -Wall -std=c++11 -o planets
+
+- [ ] Válts át a `planets-init` branchre, ahol a jelenlegi kódot megtalálod.
+
+A program jelenleg annyit csinál, hogy az első parancssori argumentumként megkapott számú koordinátát hozza létre. Fordításhoz használhatod a Geany-t vagy közvetlenül fordíthatod a terminálban.
+
+- [ ] Fordítsd le és futtasd.
+
+Fordítás terminálban:
+    g++ planets.cpp -Wall -std=c++11 -o planets
+
 Magyarázat:
-g++: a gcc azon változata, amely a C++ könyvtárakat linkeli a C-s könyvtárak helyett
-std=c++11: a C++11 szabvány használata. Enélkül az új nyelvi elemekre fordítási hibát kapunk
--o coordinates: a létrehozott bináris neve
--Wall: összes warning megjelenítése
+* `g++`: a gcc azon változata, amely a C++ könyvtárakat linkeli a C-s könyvtárak helyett
+* `std=c++11`: a C++11 szabvány használata. Enélkül az új nyelvi elemekre fordítási hibát kapunk
+* `-o coordinates`: a létrehozott bináris neve
+* `-Wall`: összes warning megjelenítése
+
 Sikeres fordítás esetén létrejön a coordinates futtatható állomány, amit a következő paranccsal tudsz hívni:
-	./planets 3
+
+    ./planets 3
+
 A kód szervezése nagyon rossz, de ennél egy még nagyobb problémát találsz. Emiatt lehet, hogy R2D2 egy idő után C3PO szintjére süllyed és egyre lassabb lesz.
-Javítsd ki és commitold a planets-1-solution branchen.
-A solution architect úgy döntött, hogy a nyers tömbök helyett saját típust és STL tárolót kellene használni. Kivételesen te is egyetértesz vele, ezért visszaváltasz a planets-init branchra és másik megoldáson dolgozol. El is kezdett már a csoportod dolgozni a saját koordináta típus használatán, a main függvényt átírták ennek megfelelően, a többi rád vár.
-A jelenlegi állapot az aut/planets-coordinate branchen található.
-Tömb helyett válassz a kollégáid STL vectort választottak, ami a kézi memóriafelszabadítást szükségtelenné teszi. A kiírásnál két új C++11-es megoldást is használnak: range-based for és az auto kulcsszó.
-Készíts saját Coordinate típust, amely 3 dimenziós koordináták kezelésére alkalmas! Kell-e destruktort írni? Miért?
+
+- [ ] Javítsd ki a hibát és commitold a `planets-1-solution` branchen.
+
+A solution architect úgy döntött, hogy a nyers tömbök helyett saját típust és STL tárolót kellene használni. Kivételesen te is egyetértesz vele, ezért visszaváltasz a `planets-init` branchra és másik megoldáson dolgozol. El is kezdett már a csoportod dolgozni a saját koordináta típus használatán, a main függvényt átírták ennek megfelelően, a többi rád vár.
+
+- [ ] Válts vissza a `planets-init` branchre és merge-öld a kollégáid `aut/planets-coordinate` branch-ét ebbe a branch-be.
+
+Tömb helyett a kollégáid STL vectort választottak, ami a kézi memóriafelszabadítást szükségtelenné teszi. A kiírásnál két új C++11-es megoldást is használnak: range-based for és az auto kulcsszó.
+
+- [ ] Készíts saját Coordinate típust, amely 3 dimenziós koordináták kezelésére alkalmas!
+- [ ] Kell-e destruktort írni? Miért?
+
 A típus lehet ún. POD (plain old data) típus, tehát C stílusú struktúra (struct vagy class csak publikus adattagokkal).
-Az osztály mellé definiálj kiíróoperátort! A << operátort csak az osztályon kívül tudod definiálni. Miért?
+
+
+- [ ] Az osztály mellé definiálj kiíróoperátort.
+- [ ] A << operátort csak az osztályon kívül tudod definiálni. Miért?
+
 Ha privátként definiáltad a koordinátákat, akkor szükséged lesz egy friend deklarációra a Coordinate osztályban.
-A megoldást commitold a planets-coordinates-solution branchre.
-Smart pointerek
+
+- [ ] A megoldást commitold a `planets-coordinates-solution` branch-re.
+
+## Smart pointerek
+
 Nyers pointerek használata rengeteg nehezen észrevehető hibalehetőséget hordoz magában. Az egyik hibalehetőség a memóriaszivárgás, egy másik hibalehetőség a pointerrel visszatérő függvények kezelése. A pointerrel visszatérő függvények használatakor felmerül a kérdés, hogy ki felelős a memóriaterület felszabadításáért, vagyis ki a tulajdonosa az objektumnak (tulajdonos szemantika).
-Ezekre a problémákra nyújtanak megoldást az okos pointerek (smart pointer). A régi auto_ptr-t az új szabvány három pointerrel helyettesíti, a unique_ptr-rel, shared_ptr-rel és a weak_ptr-rel.
+
+Ezekre a problémákra nyújtanak megoldást az **okos pointerek (smart pointer)**. A régi auto_ptr-t az új szabvány három pointerrel helyettesíti, a unique_ptr-rel, shared_ptr-rel és a weak_ptr-rel.
+
 Közös tulajdonságuk, hogy egy nyers pointert tartalmaznak, és operátor túlterheléssel a pointereknél megszokott műveletek egy része elérhető: dereferálhatóak (*, illetve -> operátorok). Mivel csak egy objektumra mutathat, tömbre nem, a pointer aritmetika tiltott.
+
 Szinte mindig preferált valamilyen smart pointer használata nyers pointerek helyett.
-std::unique_ptr
+
+### std::unique_ptr
+
 A unique_ptr birtokolja a rá bízott objektumot (tulajdonos szemantika). Egy pointert pontosan egy unique_ptr birtokolhat, ezért a unique_ptr nem másolható (viszont move operator=-je van, de erre a laboron nem térünk ki). A unique_ptr megszűnésekor a rá bízott memória felszabadul. Mivel a unique_ptr-t általában a stacken hozzuk létre (tehát nem new hívással), pontosan tudjuk, hogy mikor fog megszűnni: a blokk végén vagy kivétel keletkezésekor. Ezt használja ki a RAII elv, amiről lejjebb szó esik.
-std::shared_ptr és std::weak_ptr
+
+### std::shared_ptr és std::weak_ptr
+
 A shared_ptr a unique_ptr-rel szemben nem egyedül birtokolja a nyers pointert, hanem egy vagy több shared_ptr osztozik és akkor szabadul fel a memóriaterület, ha az utolsó shared_ptr is megszűnik. Ezt az ún. referenciaszámlálással oldja meg, tehát a memóriaterület mellett létezik egy számláló, ami számon tartja, hogy éppen hány shared_ptr hivatkozik az adott memóriaterületre. Akkor hívódik a destruktor, amikor ez a számláló nullára csökken.
+
 A weak_ptr olyan hivatkozás egy shared_ptr-ek által birtokolt területre, ami nem növeli a referenciaszámláló értékét. A weak_ptr kiürül (nullptr-ré változik), ha az általa mutatott területre megszűnik minden shared_ptr.
-A smart pointerek használatáról itt olvashatsz bővebben: http://bmeaut.github.io/snippets/snippets/0121_Cpp11Ptr/0121_Cpp11Ptr.html
-Resource Allocation is Initialization
-C++-ban mindig tudjuk, hogy pontosan mikor szűnik meg egy objektum vagyis mikor hívódik a destruktora. Stacken lévő változó esetén akkor hívódik a destruktor, amikor a változó kimegy a scope-ból, vagyis a függvény végén, a {}-vel határolt blokk végén vagy kivétel keletkezésekor a stack visszacsévélésével (stack unwinding).
-A dinamikusan foglalt (new) objektumok esetén magunknak kell hívni a destruktort a delete operátorral.
+A smart pointerek használatáról [itt olvashatsz bővebben](http://bmeaut.github.io/snippets/snippets/0121_Cpp11Ptr/0121_Cpp11Ptr.html)
+
+## Resource Allocation is Initialization
+
+C++-ban mindig tudjuk, hogy pontosan mikor szűnik meg egy objektum vagyis mikor hívódik a destruktora. Stacken lévő változó esetén akkor hívódik a destruktor, amikor a változó kimegy a scope-ból:
+
+1. vagyis a függvény végén,
+1. a {}-vel határolt blokk végén, illetve
+1. kivétel keletkezésekor a stack visszacsévélésével (stack unwinding),
+1. dinamikusan foglalt (new) objektumok esetén a delete operátor használatakor.
+
 Ezt a determinisztikusságot kihasználva nem csak a memóriakezelést bízhatjuk a destruktorra, hanem bármilyen más feladatot, pl. fájlok bezárását, tetszőleges erőforrás felszabadítását stb.
 Ekkor az erőforrás automatikusan bezáródik, amikor az érte felelős objektum destruktora hívódik, és ezt magunk időzíthetjük (ellentétben a garbage collectoros nyelvekkel).
-Ezt az elvet hívják RAII-nak (Resource Allocation is Initialization). Az elnevezés nem szerencsés, hiszen a destruktoron van a hangsúly. Ezt maga Bjarne Stroustrup is beismeri, de már késő: https://youtu.be/nesCaocNjtQ?t=5438
+
+Ezt az elvet hívják RAII-nak (Resource Allocation is Initialization). Az elnevezés nem szerencsés, hiszen a destruktoron van a hangsúly. Ezt maga Bjarne Stroustrup is [beismeri, de már késő](https://youtu.be/nesCaocNjtQ?t=5438)
+
 Bolygók tárolása
 Luke elégedetlen a nyers koordináták tárolásával, és szeretné a bolyókat névvel ellátni. Hozz létre egy Planet típust, aminek a középpontján kívül neve is van. A nevet érdemes std::stringben tárolni. Öröklést vagy kompozíciót érdemes alkalmazni? Gondolj arra, hogy mi lenne, ha nem 3 dimenzióban dolgoznánk, hanem 2 dimenzióban. Vagy Descartes koordináták helyett polárkoordinátákat használnánk.  Praktikus-e a Planet osztályba “beledrótozni” a koordináták tulajdonságait?
 Készíts kiíró operátort, ami az alábbi formátumban írja ki a Bolygót. Érdemes-e újsort írni a kiírás végén?
