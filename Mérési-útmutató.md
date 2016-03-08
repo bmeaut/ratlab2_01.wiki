@@ -28,3 +28,16 @@ int main() {
     delete[] shapes;
 }
 ~~~
+
+# Kötelező mérési feladatok
+
+Az alábbiak a mérésen kötelezően elvégzendő feladatok. Utána természetesen nagyon örülünk, ha a kiegészítő feladatok közül is elkészítesz néhányat.
+
+## A környezet és a mérés leadása
+
+A mérés során egy újonnan létrehozott git repositoryban fogtok dolgozni. A mérés mellé jegyzőkönyvet kell készíteni, amibe a következők kerüljenek:
+
+1. rövid magyarázat a feladatok során meghozott tervezési döntésekhez,
+1. a mérési útmutatóban szereplő kérdésekre válaszok.
+
+A git repositoryt és a jegyzőkönyvet egy .zip fájlba csomagolva az AUT portálra kell feltölteni.
