@@ -11,6 +11,8 @@
 
 [6. feladat](#6-feladat) (kiegészítő feladat)
 
+[Kiskérdések](#kisk%C3%A9rd%C3%A9sek)
+
 # A mérés célja
 
 A mérés célja az Alkalmazásfejlesztés c. tárgy során megismert git, valamint a C++11 új nyelvei elemeinek gyakorlása.
