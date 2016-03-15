@@ -102,7 +102,7 @@ A következő paramétereket állítsd be:
 * `push.default` legyen globálisan current (ez a paraméter garantálja, hogy mindig az ugyanolyan nevű távoli branchre pusholjuk az aktuális branchet. A laboron nem fogunk pusholni, de érdemes ismerni.)
 * `core.editor` legyen a kedvenc parancssoros szövegszerkesztőd, ez fog megnyílni commit message-ek írására.
 
-Hozz létre egy új fájlt `task1.txt` néven és nyisd meg a kedvenc szövegszerkeszőnkkel. Írd bele a következőt:
+Hozz létre egy új fájlt `yoda.txt` néven és nyisd meg a kedvenc szövegszerkeszőnkkel. Írd bele a következőt:
 
 ~~~
 "Do.
@@ -121,7 +121,7 @@ A csapatod többi tagja is gitet használ.
 
 - [ ] Add hozzá remote-ként a központi repositoryt (https://github.com/bmeaut/ratlab2_01.git) `aut` néven.
 
-Már más is elkezdett dolgozni a `yoda` branchen, úgyhogy ezt merge-ölni kell a saját ugyanilyen nevű branchünkbe (segítség: `git branch -a` megjeleníti az összes branchet). Sajnos kézzel kell feloldani az ellentmondást a két `task1.txt` fájl között.
+Már más is elkezdett dolgozni a `yoda` branchen, úgyhogy ezt merge-ölni kell a saját ugyanilyen nevű branchünkbe (segítség: `git branch -a` megjeleníti az összes branchet). Sajnos kézzel kell feloldani az ellentmondást a két `yoda.txt` fájl között.
 
 - [ ] Oldd fel a conflictot. A conlict feloldását szövegfájlban tedd meg, ne használj mergetoolt. A távoliak is elírtak valamit és te is elírtál valamit, a végeredmény ez legyen:
 
