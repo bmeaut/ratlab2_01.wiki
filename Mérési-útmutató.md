@@ -74,7 +74,7 @@ Build/Set Build Commands, Compile és Build sorokba a Command mezőt ki kell eg�
 
 Terminálban fogjuk futtatni a kódot, illetve a gitet is innen használjuk.
 
-TODO terminál indítása
+A beépített terminálnál kicsit szebb a gnome-terminal, ezt is használhatjuk.
 
 ## 1. feladat
 
