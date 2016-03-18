@@ -48,6 +48,7 @@ int main() {
 
 Az alábbiak a mérésen kötelezően elvégzendő feladatok. Utána természetesen nagyon örülünk, ha a kiegészítő feladatok közül is elkészítesz néhányat.
 A kérdések és a megoldandó feladatok task-list jellegűen vannak kiemelve. Nem kell bekattintani (nem is lehet).
+A mérés közben használható ez a C++ segédlet is: https://github.com/bmeaut/ratlab2_01/wiki/Git-%C3%A9s-Cpp-seg%C3%ADts%C3%A9g
 
 ## A környezet és a mérés leadása
 
@@ -74,7 +75,10 @@ Build/Set Build Commands, Compile és Build sorokba a Command mezőt ki kell eg�
 
 Terminálban fogjuk futtatni a kódot, illetve a gitet is innen használjuk.
 
-A beépített terminálnál kicsit szebb a gnome-terminal, ezt is használhatjuk.
+### Egyéb hasznos beállítások
+
+1. A beépített terminálnál kicsit szebb a gnome-terminal, ezt is használhatjuk. Az LXTerminalból a `gnome-terminal` paranccsal indítható.
+1. Magyar kiosztásra válthatunk a jobb alsó sarokban lévő zászlóra kattintva.
 
 ## 1. feladat
 
@@ -174,7 +178,7 @@ A solution architect úgy döntött, hogy a nyers tömbök helyett saját típus
 
 Tömb helyett a kollégáid STL vectort választottak, ami a kézi memóriafelszabadítást szükségtelenné teszi. A kiírásnál két új C++11-es megoldást is használnak: range-based for és az auto kulcsszó.
 
-- [ ] Készíts saját Coordinate típust, amely 3 dimenziós koordináták kezelésére alkalmas!
+- [ ] Készíts saját Coordinate típust, amely 3 dimenziós koordináták kezelésére alkalmas! Lehet minden inline, nem kell .h fájlt használni.
 - [ ] Kell-e destruktort írni? Miért?
 
 A típus lehet ún. POD (plain old data) típus, tehát C stílusú struktúra (struct vagy class csak publikus adattagokkal).
@@ -242,7 +246,7 @@ Luke elégedetlen a nyers koordináták tárolásával, és szeretné a bolyóka
 
 Tudjuk, hogy egy bolygó addig nem szűnik meg, amíg legalább egy holdja van.
 
-- [ ] Smart pointerekre hogyan “fordítanád le” ezt? Használd a megfelelő smart pointert a Moon osztályban.
+- [ ] Smart pointerekre hogyan “fordítanád le” ezt? Használd a megfelelő smart pointert a Moon osztályban. A smart pointerekhez include-olni kell a memory-t.
 
 Az Alderaan felrobbantása után a lázadók csapatai megegyeztek abban, hogy egy bolygó elpusztulásakor automatikusan küldenek egy broadcast üzenetet, ami értesíti a közeli állomásokat.
 
