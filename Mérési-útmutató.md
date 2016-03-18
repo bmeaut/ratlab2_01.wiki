@@ -48,7 +48,7 @@ int main() {
 
 Az alábbiak a mérésen kötelezően elvégzendő feladatok. Utána természetesen nagyon örülünk, ha a kiegészítő feladatok közül is elkészítesz néhányat.
 A kérdések és a megoldandó feladatok task-list jellegűen vannak kiemelve. Nem kell bekattintani (nem is lehet).
-A mérés közben használható ez a C++ segédlet is: https://github.com/bmeaut/ratlab2_01/wiki/Git-%C3%A9s-Cpp-seg%C3%ADts%C3%A9g
+A mérés közben használható ez a [Cpp segédlet](https://github.com/bmeaut/ratlab2_01/wiki/Git-%C3%A9s-Cpp-seg%C3%ADts%C3%A9g).
 
 ## A környezet és a mérés leadása
 
