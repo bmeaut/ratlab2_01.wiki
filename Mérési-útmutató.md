@@ -212,7 +212,7 @@ A shared_ptr a unique_ptr-rel szemben nem egyedül birtokolja a nyers pointert, 
 A weak_ptr olyan hivatkozás egy shared_ptr-ek által birtokolt területre, ami nem növeli a referenciaszámláló értékét. A weak_ptr kiürül (nullptr-ré változik), ha az általa mutatott területre megszűnik minden shared_ptr.
 A smart pointerek használatáról [itt olvashatsz bővebben](http://bmeaut.github.io/snippets/snippets/0121_Cpp11Ptr/0121_Cpp11Ptr.html)
 
-## Resource Allocation is Initialization
+## Resource Acquisition is Initialization
 
 C++-ban mindig tudjuk, hogy pontosan mikor szűnik meg egy objektum vagyis mikor hívódik a destruktora. Stacken lévő változó esetén akkor hívódik a destruktor, amikor a változó kimegy a scope-ból:
 
