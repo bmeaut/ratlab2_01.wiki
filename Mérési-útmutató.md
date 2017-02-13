@@ -40,7 +40,8 @@ int main() {
     std::cout << "Area of rectangle: " << shapes[0]->getArea() << std::endl;
     std::cout << "Perimeter: " << shapes[0]->getPerimeter() << std::endl;
 
-    delete[] shapes;
+    delete shapes[0];
+    delete shapes[1];
 }
 ~~~
 
@@ -80,7 +81,7 @@ Terminálban fogjuk futtatni a kódot, illetve a gitet is innen használjuk.
 1. A beépített terminálnál kicsit szebb a gnome-terminal, ezt is használhatjuk. Az LXTerminalból a `gnome-terminal` paranccsal indítható.
 1. Magyar kiosztásra válthatunk a jobb alsó sarokban lévő zászlóra kattintva.
 
-## 1. feladat
+## 1. feladat: git alapok
 
 Linux rendszereken minden felhasználónak van egy saját mappája a `/home` könyvtárban. A `cd` parancs paraméter nélküli hívása az aktuális user home-jába léphetünk.
 
@@ -143,8 +144,7 @@ try."
 
 - [ ] Commitold a javított fájlt a yoda-solution branchre.
 
-## 2. feladat
-Luke barangolása (C++ ismétlés és C++11 új nyelvi elemek)
+## 2. feladat: Luke barangolása (C++ ismétlés és C++11 új nyelvi elemek)
 
 Luke Skywalker barangol az univerzumban R2D2 társaságában. A feladatod R2D2 bugos szoftverének javítása és új funkciók implementálása.
 A jelenlegi szoftver 3D koordináták kezelésére alkalmas, így modellezi a bolygók elhelyezkedését. A bolygókat az egyszerűség kedvéért pontként kezeli.
@@ -227,8 +227,7 @@ Ekkor az erőforrás automatikusan bezáródik, amikor az érte felelős objektu
 
 Ezt az elvet hívják RAII-nak (Resource Allocation is Initialization). Az elnevezés nem szerencsés, hiszen a destruktoron van a hangsúly. Ezt maga Bjarne Stroustrup is [beismeri, de már késő](https://youtu.be/nesCaocNjtQ?t=5438)
 
-## 3. feladat
-Bolygók tárolása
+## 3. feladat: Bolygók tárolása
 
 Luke elégedetlen a nyers koordináták tárolásával, és szeretné a bolyókat névvel ellátni.
 
@@ -273,8 +272,7 @@ A main függvényt még ne írd át.
 
 - [ ] A mostani kódodat commitold a változtatásokat a `planets-moons-solution` branchre.
 
-## 4. feladat
-Bolygók beolvasása fájlból
+## 4. feladat: Bolygók beolvasása fájlból
 
 A kollégáid már elkezdték használni a Planet és a Moon típusokat.
 Készítettek egy `readPlanetsAndMoons` függvényt, ami fájlból olvassa a bolygókat és a holdakat és egy heterogén kollekciót készít. A kódjukat a `planets-readfile` branchre commitolták, ezt kell merge-ölni a jelenlegi branchedre. 
@@ -299,8 +297,7 @@ Most már ki tudod próbálni a programot a planets.txt állománnyal.
 
 Az alábbi mérési feladatok már nem kötelezőek, de teljesítésük erősen ajánlott a minél mélyebb tapasztalatszerzés érdekében. 
 
-## 5. feladat
-Útvonal típus
+## 5. feladat: Útvonal típus
 
 R2D2 bolygók és holdak közti szakaszokkal definiálja az útvonalat, amit neked egy osztályba kell csomagolnod (`Route`).
 A `readPlanetsFromFile` függvényben használt heterogén kollekcióhoz hasonló adatszerkezetet érdemes választani, de lehetőleg new/delete nélkül.
@@ -340,8 +337,7 @@ Figyelj arra, hogy a Route nem biztos, hogy üres, amikor a függvény az olvas�
 
 - [ ] A végső megoldást commitold a planets-final branchre.
 
-## 6. feladat
-Lambda függvények gyakorlása
+## 6. feladat: Lambda függvények gyakorlása
 
 Rendezd a Route bolygóit:
 1. név szerint
