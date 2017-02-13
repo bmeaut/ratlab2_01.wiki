@@ -253,6 +253,7 @@ Az Alderaan felrobbantása után a lázadók csapatai megegyeztek abban, hogy eg
 
 - [ ] Készíts destruktort a Moonnak és a Planetnek is, ami kiírja a standard outputra, hogy melyik bolygó pusztult el:
 
+
     Planet [Alderaan] destroyed.
 
 vagy:
