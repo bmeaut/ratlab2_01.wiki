@@ -23,7 +23,7 @@ A következő témaköröket érdemes átnézni:
 
 1. git alapok: init, add, commit, branch, pull, fetch, config, cherry-pick stb.
 1. C++ ismétlés: osztályok, privát és publikus adattagok, operátorok túlterhelése
-1. C++11 nyelvi elemek: extended initializer list, auto kulcsszó, explicitely defaulted and deleted functions, lambda
+1. C++11 nyelvi elemek: extended initializer list, `auto` kulcsszó, explicitely defaulted and deleted functions, lambda
 
 ## Gyakorlófeladat
 
@@ -177,7 +177,7 @@ A solution architect úgy döntött, hogy a nyers tömbök helyett saját típus
 
 - [ ] Válts vissza a `planets-init` branchre és merge-öld a kollégáid `aut/planets-coordinate` branch-ét ebbe a branch-be.
 
-Tömb helyett a kollégáid STL vectort választottak, ami a kézi memóriafelszabadítást szükségtelenné teszi. A kiírásnál két új C++11-es megoldást is használnak: range-based for és az auto kulcsszó.
+Tömb helyett a kollégáid STL vectort választottak, ami a kézi memóriafelszabadítást szükségtelenné teszi. A kiírásnál két új C++11-es megoldást is használnak: range-based for és az `auto` kulcsszó.
 
 - [ ] Készíts saját Coordinate típust, amely 3 dimenziós koordináták kezelésére alkalmas! Lehet minden inline, nem kell .h fájlt használni.
 - [ ] Kell-e destruktort írni? Miért?
@@ -196,21 +196,21 @@ Ha privátként definiáltad a koordinátákat, akkor szükséged lesz egy frien
 
 Nyers pointerek használata rengeteg nehezen észrevehető hibalehetőséget hordoz magában. Az egyik hibalehetőség a memóriaszivárgás, egy másik hibalehetőség a pointerrel visszatérő függvények kezelése. A pointerrel visszatérő függvények használatakor felmerül a kérdés, hogy ki felelős a memóriaterület felszabadításáért, vagyis ki a tulajdonosa az objektumnak (tulajdonos szemantika).
 
-Ezekre a problémákra nyújtanak megoldást az **okos pointerek (smart pointer)**. A régi auto_ptr-t az új szabvány három pointerrel helyettesíti, a unique_ptr-rel, shared_ptr-rel és a weak_ptr-rel.
+Ezekre a problémákra nyújtanak megoldást az **okos pointerek (smart pointer)**. A régi `auto_ptr`-t az új szabvány három pointerrel helyettesíti, a `unique_ptr`-rel, `shared_ptr`-rel és a `weak_ptr`-rel.
 
-Közös tulajdonságuk, hogy egy nyers pointert tartalmaznak, és operátor túlterheléssel a pointereknél megszokott műveletek egy része elérhető: dereferálhatóak (*, illetve -> operátorok). Mivel csak egy objektumra mutathat, tömbre nem, a pointer aritmetika tiltott.
+Közös tulajdonságuk, hogy egy nyers pointert tartalmaznak, és operátor túlterheléssel a pointereknél megszokott műveletek egy része elérhető: dereferálhatóak (`*`, illetve `->` operátorok). Mivel csak egy objektumra mutathat, tömbre nem, a pointer aritmetika tiltott.
 
 Szinte mindig preferált valamilyen smart pointer használata nyers pointerek helyett.
 
-### std::unique_ptr
+### `std::unique_ptr`
 
 A unique_ptr birtokolja a rá bízott objektumot (tulajdonos szemantika). Egy pointert pontosan egy unique_ptr birtokolhat, ezért a unique_ptr nem másolható (viszont move operator=-je van, de erre a laboron nem térünk ki). A unique_ptr megszűnésekor a rá bízott memória felszabadul. Mivel a unique_ptr-t általában a stacken hozzuk létre (tehát nem new hívással), pontosan tudjuk, hogy mikor fog megszűnni: a blokk végén vagy kivétel keletkezésekor. Ezt használja ki a RAII elv, amiről lejjebb szó esik.
 
-### std::shared_ptr és std::weak_ptr
+### `std::shared_ptr` és `std::weak_ptr`
 
-A shared_ptr a unique_ptr-rel szemben nem egyedül birtokolja a nyers pointert, hanem egy vagy több shared_ptr osztozik és akkor szabadul fel a memóriaterület, ha az utolsó shared_ptr is megszűnik. Ezt az ún. referenciaszámlálással oldja meg, tehát a memóriaterület mellett létezik egy számláló, ami számon tartja, hogy éppen hány shared_ptr hivatkozik az adott memóriaterületre. Akkor hívódik a destruktor, amikor ez a számláló nullára csökken.
+A `shared_ptr` a `unique_ptr`-rel szemben nem egyedül birtokolja a nyers pointert, hanem egy vagy több `shared_ptr` osztozik és akkor szabadul fel a memóriaterület, ha az utolsó `shared_ptr` is megszűnik. Ezt az ún. referenciaszámlálással oldja meg, tehát a memóriaterület mellett létezik egy számláló, ami számon tartja, hogy éppen hány `shared_ptr` hivatkozik az adott memóriaterületre. Akkor hívódik a destruktor, amikor ez a számláló nullára csökken.
 
-A weak_ptr olyan hivatkozás egy shared_ptr-ek által birtokolt területre, ami nem növeli a referenciaszámláló értékét. A weak_ptr kiürül (nullptr-ré változik), ha az általa mutatott területre megszűnik minden shared_ptr.
+A `weak_ptr` olyan hivatkozás egy `shared_ptr`-ek által birtokolt területre, ami nem növeli a referenciaszámláló értékét. A `weak_ptr` kiürül (`nullptr`-ré változik), ha az általa mutatott területre megszűnik minden `shared_ptr`.
 A smart pointerek használatáról [itt olvashatsz bővebben](http://bmeaut.github.io/snippets/snippets/0121_Cpp11Ptr/0121_Cpp11Ptr.html)
 
 ## Resource Acquisition is Initialization
@@ -231,7 +231,7 @@ Ezt az elvet hívják RAII-nak (Resource Allocation is Initialization). Az elnev
 
 Luke elégedetlen a nyers koordináták tárolásával, és szeretné a bolyókat névvel ellátni.
 
-- [ ] Hozz létre egy `Planet` típust, aminek a középpontján kívül neve is van. A nevet érdemes std::stringben tárolni.
+- [ ] Hozz létre egy `Planet` típust, aminek a középpontján kívül neve is van. A nevet érdemes `std::stringben` tárolni.
 - [ ] Öröklést vagy kompozíciót érdemes alkalmazni? Gondolj arra, hogy mi lenne, ha nem 3 dimenzióban dolgoznánk, hanem 2 dimenzióban. Vagy Descartes koordináták helyett polárkoordinátákat használnánk.  Praktikus-e a Planet osztályba “beledrótozni” a koordináták tulajdonságait?
 
 - [ ] Készíts kiíró operátort, ami az alábbi formátumban írja ki a Bolygót.
@@ -246,7 +246,7 @@ Luke elégedetlen a nyers koordináták tárolásával, és szeretné a bolyóka
 
 Tudjuk, hogy egy bolygó addig nem szűnik meg, amíg legalább egy holdja van.
 
-- [ ] Smart pointerekre hogyan “fordítanád le” ezt? Használd a megfelelő smart pointert a Moon osztályban. A smart pointerekhez include-olni kell a memory-t.
+- [ ] Smart pointerekre hogyan “fordítanád le” ezt? Használd a megfelelő smart pointert a `Moon` osztályban. A smart pointerekhez include-olni kell a memory-t.
 
 Az Alderaan felrobbantása után a lázadók csapatai megegyeztek abban, hogy egy bolygó elpusztulásakor automatikusan küldenek egy broadcast üzenetet, ami értesíti a közeli állomásokat.
 
@@ -351,7 +351,7 @@ A rendezéshez használd az std::sort függvényt, aminek 3. paramétere legyen 
 A mérés elején feltett kiskérdések az alábbiakhoz hasonlóak lesznek, de nem csak pontosan ezek lehetnek.
 
 1. Mi az a staging?
-1. Mi az auto kulcsszó és mire használható?
+1. Mi az `auto` kulcsszó és mire használható?
 1. Mik a lambda függvények és mikor érdemes őket használni?
 1. Mi a különbség a `shared_ptr` és a `unique_ptr` között?
 1. Mikor hívódik a destruktor? Legalább három esetet sorolj fel!
