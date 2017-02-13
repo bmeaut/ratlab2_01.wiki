@@ -353,7 +353,7 @@ A mérés elején feltett kiskérdések az alábbiakhoz hasonlóak lesznek, de n
 1. Mi az a staging?
 1. Mi az auto kulcsszó és mire használható?
 1. Mik a lambda függvények és mikor érdemes őket használni?
-1. Mi a különbség a shared_ptr és a unique_ptr között?
+1. Mi a különbség a `shared_ptr` és a `unique_ptr` között?
 1. Mikor hívódik a destruktor? Legalább három esetet sorolj fel!
 1. Mi az a tulajdonos szemantika?
 1. Nevezz meg 3 C++11 nyelvi elemet!
