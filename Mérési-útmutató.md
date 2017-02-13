@@ -156,6 +156,7 @@ A program jelenleg annyit csinál, hogy az első parancssori argumentumként meg
 - [ ] Fordítsd le és futtasd.
 
 Fordítás terminálban:
+
     g++ planets.cpp -Wall -std=c++11 -o planets
 
 Magyarázat:
