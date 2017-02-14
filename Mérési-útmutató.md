@@ -70,7 +70,7 @@ A virtuális gépet teljes képernyőre lehet állítani:
 
 VMWare Playert teljes Full Screen módba kell kapcsolni a felső ikonsorban. Előfordulhat, hogy a Linuxot is nagyobb felbontásra kell állítani, amit az Applications gombra (bal felső sarok) kattintva a Display settings (gépelésre megjelenik) alatt 1280x1024-es felbontás választásával lehet megtenni.
 
-A forráskód írásához a Geany nevű IDE-t fogjuk használni. A C++11-re elvileg fel van készítve, ha mégsem, akkor így lehet beállítani:
+A forráskód írásához a Geany nevű IDE-t fogjuk használni (ízlés szerint a VIM is választható). A C++11-re elvileg fel van készítve, ha mégsem, akkor így lehet beállítani:
 
 Build/Set Build Commands, Compile és Build sorokba a Command mezőt ki kell egészíteni az `std=c++11` flaggel.
 
