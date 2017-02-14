@@ -60,15 +60,15 @@ A mérés során egy újonnan létrehozott git repositoryban fogtok dolgozni. A 
 
 A git repositoryt és a jegyzőkönyvet egy .zip fájlba csomagolva az AUT portálra kell feltölteni.
 
-A mérést egy virtuális gépen végezzük, amin a Lubuntu nevű Linux disztribúció fut. A virtuális gép indítása:
+A mérést egy virtuális gépen végezzük, amin az Elementary OS nevű Linux disztribúció fut. A virtuális gép indítása:
 
 1. VMWare Player indítása
-1. Linux image kikeresése (`D:\Users\VPCImages\`)
+1. Linux image kikeresése (`D:\VPCImages\RATLAB06`)
 1. Zöld play gomb megnyomása (ha kérdezi, hogy másoltuk vagy áthelyeztük az image-et, akkor a másolást kell választani)
 
 A virtuális gépet teljes képernyőre lehet állítani:
 
-VMWare Playert teljes Full Screen módba kell kapcsolni a felső ikonsorban. Utána a Linux start menüjérében a Preferences/Monitor Settings-et kiválasztva 1280x1024-es felbontást kell választani.
+VMWare Playert teljes Full Screen módba kell kapcsolni a felső ikonsorban. Előfordulhat, hogy a Linuxot is nagyobb felbontásra kell állítani, amit az Applications gombra (bal felső sarok) kattintva a Display settings (gépelésre megjelenik) alatt 1280x1024-es felbontás választásával lehet megtenni.
 
 A forráskód írásához a Geany nevű IDE-t fogjuk használni. A C++11-re elvileg fel van készítve, ha mégsem, akkor így lehet beállítani:
 
@@ -76,10 +76,11 @@ Build/Set Build Commands, Compile és Build sorokba a Command mezőt ki kell eg�
 
 Terminálban fogjuk futtatni a kódot, illetve a gitet is innen használjuk.
 
+A jegyzőkönyvet lehet a host Windows alatt írni MS Wordben vagy pedig a Linuxokra telepített Abiword programmal.
+
 ### Egyéb hasznos beállítások
 
-1. A beépített terminálnál kicsit szebb a gnome-terminal, ezt is használhatjuk. Az LXTerminalból a `gnome-terminal` paranccsal indítható.
-1. Magyar kiosztásra válthatunk a jobb alsó sarokban lévő zászlóra kattintva.
+1. Angol kiosztásra válthatunk a jobb felső sarokban lévő feliratra kattintva.
 
 ## 1. feladat: git alapok
 
@@ -128,7 +129,7 @@ A csapatod többi tagja is gitet használ.
 
 Már más is elkezdett dolgozni a `yoda` branchen, úgyhogy ezt merge-ölni kell a saját ugyanilyen nevű branchünkbe (segítség: `git branch -a` megjeleníti az összes branchet). Sajnos kézzel kell feloldani az ellentmondást a két `yoda.txt` fájl között.
 
-- [ ] Oldd fel a conflictot. A conlict feloldását szövegfájlban tedd meg, ne használj mergetoolt. A távoliak is elírtak valamit és te is elírtál valamit, a végeredmény ez legyen:
+- [ ] Oldd fel a conflictot. A conlict feloldását szövegfájlban tedd meg, ne használj mergetoolt. A rendszeren a default editort Scratch-nek hívják. A távoliak is elírtak valamit és te is elírtál valamit, a végeredmény ez legyen:
 
 ~~~
 "Do
