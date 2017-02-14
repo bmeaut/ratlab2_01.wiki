@@ -72,7 +72,7 @@ VMWare Playert teljes Full Screen módba kell kapcsolni a felső ikonsorban. El�
 
 A forráskód írásához a Geany nevű IDE-t fogjuk használni (ízlés szerint a VIM is választható). A C++11-re elvileg fel van készítve, ha mégsem, akkor így lehet beállítani:
 
-Build/Set Build Commands, Compile és Build sorokba a Command mezőt ki kell egészíteni az `std=c++11` flaggel.
+`Build -> Set Build Commands`, Compile és Build sorokba a Command mezőt ki kell egészíteni az `std=c++11` flaggel.
 
 Terminálban fogjuk futtatni a kódot, illetve a gitet is innen használjuk.
 
@@ -81,6 +81,7 @@ A jegyzőkönyvet lehet a host Windows alatt írni MS Wordben vagy pedig a Linux
 ### Egyéb hasznos beállítások
 
 1. Angol kiosztásra válthatunk a jobb felső sarokban lévő feliratra kattintva.
+1. Az ablakkezelő támogatja a tiling rendezést, oldalra húzva egymás mellé lehet rendezni az ablakokat.
 
 ## 1. feladat: git alapok
 
