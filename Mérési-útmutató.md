@@ -11,6 +11,10 @@
 
 [6. feladat](#6-feladat) (kiegészítő feladat)
 
+# Segédletek
+
+[Git és Cpp segédlet](https://github.com/bmeaut/ratlab2_01/wiki/Git-%C3%A9s-Cpp-seg%C3%ADts%C3%A9g)
+
 [Kiskérdések](#kisk%C3%A9rd%C3%A9sek)
 
 # A mérés célja
