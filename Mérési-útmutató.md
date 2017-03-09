@@ -248,7 +248,7 @@ Luke elégedetlen a nyers koordináták tárolásával, és szeretné a bolyóka
 
 ### Hold típus
 
-- [ ] Készíts egy Moon típust, ami olyan, mint a Planet, csak tárolja azt a bolygót, amelyik körül kering. Segítségképpen készíts előtte osztálydiagramot.
+- [ ] Készíts egy Moon típust, ami olyan, mint a Planet, csak tárolja azt a bolygót, amelyik körül kering.
 
 Tudjuk, hogy egy bolygó addig nem szűnik meg, amíg legalább egy holdja van.
 
