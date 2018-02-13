@@ -1,15 +1,3 @@
-# Tartalom [1. feladat](#1-feladat)
-
-[2. feladat](#2-feladat)
-
-[3. feladat](#3-feladat)
-
-[4. feladat](#4-feladat)
-
-[5. feladat](#5-feladat) (kiegészítő feladat)
-
-[6. feladat](#6-feladat) (kiegészítő feladat)
-
 # Segédletek
 
 [Git és Cpp
