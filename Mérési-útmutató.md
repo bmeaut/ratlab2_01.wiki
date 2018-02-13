@@ -44,7 +44,7 @@ int main() {
 # Kötelező mérési feladatok
 
 Az alábbiak a mérésen kötelezően elvégzendő feladatok.
-Egyes feladatokhoz kérdések is vonatkoznak, amiket a jegyzőkönyvben kell megválaszolnod. A kérdések tasklists jellegűen vannak kiemelve.
+Egyes feladatokhoz kérdések is vonatkoznak, amiket a jegyzőkönyvben kell megválaszolnod. A kérdések tasklist jellegűen vannak kiemelve.
 A mérés közben használható ez a [Cpp segédlet](https://github.com/bmeaut/ratlab2_01/wiki/Git-%C3%A9s-Cpp-seg%C3%ADts%C3%A9g).
 
 A mérési jegyzőkönyvbe az alábbiak kerüljenek:
@@ -142,8 +142,7 @@ paranccsal:
 Már más is elkezdett dolgozni a `yoda` branchen, úgyhogy ezt merge-ölni kell a
 saját ugyanilyen nevű branchünkbe. Sajnos kézzel kell feloldani az ellentmondást a két
 `yoda.txt` fájl között.  Egyszerű merge-öt hajtunk végre, ezért nem szükséges
-mergetool használata, kézzel oldjuk fel.  A laboron egyszerű merge-öket fogunk
-csinálni, ezért nem szükséges mergetool használata. A szöveges fájlt megnyitva
+mergetool használata, kézzel oldjuk fel. A szöveges fájlt megnyitva
 ilyesmit láthatunk (példa [innen](https://git-scm.com/docs/git-merge)):
 
 ~~~
