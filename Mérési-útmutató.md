@@ -203,6 +203,7 @@ első sora megmondja az aktuális branch-et).
 
 A mérés további részében C++-ban fogunk fejleszteni Visual Studioban.
 A gitet továbbra is Powershellben használjuk.
+Lépj vissza a `master` branch-re és nyisd meg az üres solutiont Visual Studioban.
 A kiindulási kód a `planets-init` branch-en található, lépj át erre a
 branch-re.
 Ezen a branch-en a `planets` mappában található egyetlen forrásfájl
