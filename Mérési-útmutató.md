@@ -179,7 +179,9 @@ A conflictok feloldása után a következő parancsokat kell kiadni:
     git add merged_file.txt
     git commit -m "merge remote implementation of Moon"
 
-Merge-öld az `aut/yoda` branch-et a saját `yoda` branch-edbe. A kapott
+Merge-öld az `aut/yoda` branch-et a saját `yoda` branch-edbe. 
+Az eltérő közös history miatt szükség lesz a `--allow-unrelated-histories` kapcsolóra.
+A kapott
 conflictot oldd fel úgy, hogy a fájl a végén így nézzen ki:
 
 ~~~
