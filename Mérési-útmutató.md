@@ -139,11 +139,16 @@ paranccsal:
 
     git branch -a
 
-Már más is elkezdett dolgozni a `yoda` branchen, úgyhogy ezt merge-ölni kell a
-saját ugyanilyen nevű branchünkbe. Sajnos kézzel kell feloldani az ellentmondást a két
-`yoda.txt` fájl között.  Egyszerű merge-öt hajtunk végre, ezért nem szükséges
-mergetool használata, kézzel oldjuk fel. A szöveges fájlt megnyitva
-ilyesmit láthatunk (példa [innen](https://git-scm.com/docs/git-merge)):
+Ha jól csináltad a git beállításokat az 1. feladatban, akkor a távoli branch-ek
+automatikusa követése is működik, ami azt jelenti, hogy az ugyanolyan néven
+létrehozott lokális branch-ek automatikusan követni fogják a távoli
+branch-eket. A `yoda` branch-re ez még nem igaz, hiszen azt fetch előtt hoztuk
+létre.  Már más is elkezdett dolgozni a `yoda` branchen, úgyhogy ezt merge-ölni
+kell a saját ugyanilyen nevű branchünkbe.  Sajnos kézzel kell feloldani az
+ellentmondást a két `yoda.txt` fájl között.  Egyszerű merge-öt hajtunk végre,
+ezért nem szükséges mergetool használata, kézzel oldjuk fel. A szöveges fájlt
+megnyitva ilyesmit láthatunk (példa
+[innen](https://git-scm.com/docs/git-merge)):
 
 ~~~
 Here are lines that are either unchanged from the common
@@ -254,7 +259,7 @@ Az osztály mellé definiálj kiíróoperátort.
 Ha privátként definiáltad a koordinátákat, akkor szükséged lesz egy friend
 deklarációra a Coordinate osztályban.
 
-A megoldást commitold a `planets-coordinates` branch-re.
+A megoldást commitold a `planets-coordinate` branch-re.
 
 ### `auto` és range-based for
 
@@ -264,7 +269,7 @@ range-based for ciklusra.
 
 A git commitok nagyon 'olcsók', ezért minden eltérő változtatást külön érdemes
 commitolni. A fenti két módosítást is külön commitold beszédes commit
-üzenettel. Továbbra is a `planets-coordinates` branch-en dolgozunk.
+üzenettel. Továbbra is a `planets-coordinate` branch-en dolgozunk.
 
 ## Smart pointerek
 
