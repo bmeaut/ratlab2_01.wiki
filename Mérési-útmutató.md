@@ -419,7 +419,7 @@ Most már ki tudod próbálni a programot a planets.txt állománnyal.
     Debug\planets planets.txt
 
 - [ ] Mi történik, ha kivétel keletkezik a bolygó hozzáadásakor (push_back)? A
-  megoldást csomagoljuk inkább egy új osztályba.
+  megoldást csomagoljuk inkább egy új osztályba (kiegészítő mérési feladat).
 
 # Kiegészítő mérési feladatok
 
