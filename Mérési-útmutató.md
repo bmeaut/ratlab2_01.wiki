@@ -144,7 +144,10 @@ automatikusa követése is működik, ami azt jelenti, hogy az ugyanolyan néven
 létrehozott lokális branch-ek automatikusan követni fogják a távoli
 branch-eket. A `yoda` branch-re ez még nem igaz, hiszen azt fetch előtt hoztuk
 létre.  Már más is elkezdett dolgozni a `yoda` branchen, úgyhogy ezt merge-ölni
-kell a saját ugyanilyen nevű branchünkbe.  Sajnos kézzel kell feloldani az
+kell a saját ugyanilyen nevű branchünkbe.
+Merge-öld az `aut/yoda` branch-et a saját `yoda` branch-edbe. 
+Az eltérő közös history miatt szükség lesz a `--allow-unrelated-histories` kapcsolóra.
+Sajnos kézzel kell feloldani az
 ellentmondást a két `yoda.txt` fájl között.  Egyszerű merge-öt hajtunk végre,
 ezért nem szükséges mergetool használata, kézzel oldjuk fel. A szöveges fájlt
 megnyitva ilyesmit láthatunk (példa
@@ -184,8 +187,6 @@ A conflictok feloldása után a következő parancsokat kell kiadni:
     git add merged_file.txt
     git commit -m "merge remote implementation of Moon"
 
-Merge-öld az `aut/yoda` branch-et a saját `yoda` branch-edbe. 
-Az eltérő közös history miatt szükség lesz a `--allow-unrelated-histories` kapcsolóra.
 A kapott
 conflictot oldd fel úgy, hogy a fájl a végén így nézzen ki:
 
