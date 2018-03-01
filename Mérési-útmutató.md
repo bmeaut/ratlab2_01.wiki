@@ -66,7 +66,7 @@ Hozz létre egy üres, verziókövetett C++ projektet `planets` néven a
 
 1. New Project
 2. Visual C++ / General / Empty Project
-3. Add to version control bepipálva
+3. Add to Source Control bepipálva
 4. Create new directory for solution bepipálva.
 
 Az új projekt mappája egyben egy git repo is lesz, amit PowerShellben
