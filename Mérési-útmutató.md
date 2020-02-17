@@ -1,3 +1,7 @@
+# Figyelem
+
+A mérési útmutató éppen átdolgozás alatt áll, minden, ami itt található, elavult!.
+
 # Segédletek
 
 [Git és Cpp
