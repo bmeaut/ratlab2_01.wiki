@@ -1,6 +1,20 @@
 # Figyelem
 
-A mérési útmutató éppen átdolgozás alatt áll, minden, ami itt található, elavult!.
+A mérési útmutató éppen átdolgozás alatt áll, a kiskérdések kivételével minden, ami itt található, elavult!
+
+# Kiskérdések
+
+A mérés elején feltett kiskérdések az alábbiakhoz hasonlóak lesznek, de nem
+csak pontosan ezek lehetnek.
+
+1. Mi az a staging?
+1. Mi az `auto` kulcsszó és mire használható?
+1. Mire jó a range-based for? Mutass rá egy példát.
+1. Mik a lambda függvények és mikor érdemes őket használni?
+1. Mi a különbség a `shared_ptr`, a `unique_ptr` és a `weak_ptr` között?
+1. Mikor hívódik a destruktor? Legalább három esetet sorolj fel!
+1. Mi az a tulajdonos szemantika?
+1. Nevezz meg 3 C++11 nyelvi elemet!
 
 # Segédletek
 
@@ -501,16 +515,3 @@ Rendezd a Route bolygóit:
 A rendezéshez használd az std::sort függvényt, aminek 3. paramétere legyen a
 megfelelő lambda kifejezés.  Írd ki a rendezett bolygókat range-based for
 ciklussal.
-
-# Kiskérdések
-
-A mérés elején feltett kiskérdések az alábbiakhoz hasonlóak lesznek, de nem
-csak pontosan ezek lehetnek.
-
-1. Mi az a staging?
-1. Mi az `auto` kulcsszó és mire használható?
-1. Mik a lambda függvények és mikor érdemes őket használni?
-1. Mi a különbség a `shared_ptr` és a `unique_ptr` között?
-1. Mikor hívódik a destruktor? Legalább három esetet sorolj fel!
-1. Mi az a tulajdonos szemantika?
-1. Nevezz meg 3 C++11 nyelvi elemet!
