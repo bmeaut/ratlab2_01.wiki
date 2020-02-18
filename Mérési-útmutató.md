@@ -69,7 +69,7 @@ A git repositoryt egy .zip fájlba csomagolva az AUT portálra kell feltölteni.
 
 # Általános információk
 
-A mérés során végig a `master` branch-en kell dolgozni, az egyes feladatok
+A mérés során az 1. feladatot kivéve, a `master` branch-en kell dolgozni, az egyes feladatok
 megoldásait külön commitokba kell elhelyezni és a commitokat tag-ekkel ellátni.
 A kért tag-ek a feladatok végén szerepelnek. Egy commit taggelése az alábbi
 módon történik:
@@ -243,6 +243,7 @@ status` első sora megmondja az aktuális branch-et).
 
 ## 2. feladat: Coordinate típus
 
+Menj vissza a master branch-re és ne hozz létre több lokális branch-et.
 A mérés további részében C++-ban fogunk fejleszteni Visual Studioban.  A gitet
 továbbra is Git Bash-ban használjuk.  Merge-öld a `task2-start` branch-et, ezen
 található a kiindulási kód.  Három új fájl érkezett:
@@ -255,7 +256,6 @@ Visual Studioban add hozzá az új fájlokat a projekthez (Files jobb klikk, Add
 Existing Item).  Tanulmányozd az osztályt és a használatát is.  Töltsd ki a
 hiányzó részeket és fordítsd le a programot.
 
-TODO futtatás infók
 Git Bash-ban próbáld ki a programot:
 
     Debug\planets.exe <path to coordinates.txt>
