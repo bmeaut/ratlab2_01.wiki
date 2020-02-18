@@ -280,7 +280,7 @@ solutionhöz:
 1. `task3.cpp`: a 2. feladat main függvénye. Mivel csak egy `main` függvény
    lehet egy projektben, a `task2.cpp`-ben nevezd át a main függvényt
    `main_task1`-re,
-1. `../resources/stars.txt`: csillagok listája.
+1. `stars.txt`: csillagok listája.
 
 Hozz létre egy új osztályt `Star` néven (`star.h`, `star.cpp`). A `Star` a
 `Sphere` leszármazottja, egyetlen extra attribútuma a típus, amit egy string.
@@ -317,7 +317,7 @@ Rendezd más módokon is a csillagokat:
 ## 4. feladat: Planet típus és a smart pointerek
 
 Merge-öld a `task4-start` branch-et. Két új resource fájlt kapsz, a
-`../resources/planets.txt`-t és a `../resources/orbits.txt`-t.
+`planets.txt`-t és a `orbits.txt`-t.
 
 Készíts egy `Planet` típust, ami a `Sphere`-ből származik le és az extra
 attribútumai egy nap hossza percben mérve (lengthOfDay), és az, hogy a bolygó
