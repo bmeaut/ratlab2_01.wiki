@@ -1,8 +1,6 @@
-# Figyelem
+# Git és C++11 labor
 
-A mérési útmutató éppen átdolgozás alatt áll, a kiskérdések kivételével minden, ami itt található, elavult!
-
-# Kiskérdések
+## Kiskérdések
 
 A mérés elején feltett kiskérdések az alábbiakhoz hasonlóak lesznek, de nem
 csak pontosan ezek lehetnek.
@@ -16,43 +14,19 @@ csak pontosan ezek lehetnek.
 1. Mi az a tulajdonos szemantika?
 1. Nevezz meg 3 C++11 nyelvi elemet!
 
-# Segédletek
-
-[Git és Cpp
-segédlet](https://github.com/bmeaut/ratlab2_01/wiki/Git-%C3%A9s-Cpp-seg%C3%ADts%C3%A9g)
-
-# ratlab-dev2
-# Figyelem
-
-A mérési útmutató éppen átdolgozás alatt áll, a kiskérdések kivételével minden, ami itt található, elavult!
-
-# Kiskérdések
-
-A mérés elején feltett kiskérdések az alábbiakhoz hasonlóak lesznek, de nem
-csak pontosan ezek lehetnek.
-
-1. Mi az a staging?
-1. Mi az `auto` kulcsszó és mire használható?
-1. Mire jó a range-based for? Mutass rá egy példát.
-1. Mik a lambda függvények és mikor érdemes őket használni?
-1. Mi a különbség a `shared_ptr`, a `unique_ptr` és a `weak_ptr` között?
-1. Mikor hívódik a destruktor? Legalább három esetet sorolj fel!
-1. Mi az a tulajdonos szemantika?
-1. Nevezz meg 3 C++11 nyelvi elemet!
-
-# Segédletek
+## Segédletek
 
 [Git és Cpp
 segédlet](https://github.com/bmeaut/ratlab2_01/wiki/Git-%C3%A9s-Cpp-seg%C3%ADts%C3%A9g)
 
 [Kiskérdések](#kisk%C3%A9rd%C3%A9sek)
 
-# A mérés célja
+## A mérés célja
 
 A mérés célja az Alkalmazásfejlesztés c. tárgy során megismert git, valamint a
 C++11 új nyelvei elemeinek gyakorlása.
 
-# Felkészülés a mérésre
+## Felkészülés a mérésre
 
 A következő témaköröket érdemes átnézni:
 
@@ -91,7 +65,6 @@ segédlet](https://github.com/bmeaut/ratlab2_01/wiki/Git-%C3%A9s-Cpp-seg%C3%ADts
 valamint bármilyen online segítség (Stackoverflow stb.).
 
 Mérési jegyzőkönyvet nem kell készíteni.
-
 A git repositoryt egy .zip fájlba csomagolva az AUT portálra kell feltölteni.
 
 # Általános információk
@@ -128,7 +101,6 @@ Hozz létre egy üres, verziókövetett C++ projektet `planets` néven.
 2. Visual C++ / General / Empty Project
 3. Add to Source Control bepipálva
 4. Create new directory for solution bepipálva.
-
 
 Az új projekt mappája egyben egy git repo is lesz, amit Git Bash-ban
 ellenőrizni is tudsz a `git status` paranccsal (ezt amúgy is érdemes gyakran
