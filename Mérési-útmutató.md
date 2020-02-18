@@ -246,11 +246,12 @@ status` első sora megmondja az aktuális branch-et).
 Menj vissza a master branch-re és ne hozz létre több lokális branch-et.
 A mérés további részében C++-ban fogunk fejleszteni Visual Studioban.  A gitet
 továbbra is Git Bash-ban használjuk.  Merge-öld a `task2-start` branch-et, ezen
-található a kiindulási kód.  Három új fájl érkezett:
+található a kiindulási kód.  Négy új fájl érkezett:
 
 1. `coordinate.h`: `Coordinate` osztály definíciója,
 1. `coordinate.cpp`: a `Coordinate` metódusainak váza,
-1. `task2.cpp`: a main függvény a `Coordinate` használatával.
+1. `task2.cpp`: a main függvény a `Coordinate` használatával,
+1. `coordinates.txt`: beolvasandó koordináták.
 
 Visual Studioban add hozzá az új fájlokat a projekthez (Files jobb klikk, Add /
 Existing Item).  Tanulmányozd az osztályt és a használatát is.  Töltsd ki a
@@ -283,9 +284,9 @@ solutionhöz:
 1. `stars.txt`: csillagok listája.
 
 Hozz létre egy új osztályt `Star` néven (`star.h`, `star.cpp`). A `Star` a
-`Sphere` leszármazottja, egyetlen extra attribútuma a típus, amit egy string.
-Terheld túl az `operator<<`-t úgy, hogy az alábbi formátumban írja ki a
-csillagot:
+`Sphere` leszármazottja, egyetlen extra attribútuma a típus, amit egy karakter,
+de az egyszerűség kedvéért tárold stringben.  Terheld túl az `operator<<`-t
+úgy, hogy az alábbi formátumban írja ki a csillagot:
 
     Star name: Sun, type: S, location: {0, 0, 0}
 
@@ -305,7 +306,8 @@ Rendezd más módokon is a csillagokat:
 1. Nevük hossza szerint növekvő sorrendben.
 1. A típusuk mint elsődleges kulcs és a nevük mint másodlagos kulcs szerint.
    Tehát minden A típusú előbb van, mint a B típusúak, több ugyanolyan típusú
-   közül pedig a neveik ABC rendje dönt.
+   közül pedig a neveik ABC rendje dönt. Érdemes kihasználni, hogy a típus
+   mindig egyetlen karakter.
 1. A naptól vett távolságuk szerint. Ehhez érdemes hozzáadni egy `distance`
    metódust a `Star` osztályhoz, ami két csillag távolságát adja vissza. Kerüld
    a kódismétlést, a koordinátákhoz már létezik egy `distance` függvény. A nap
