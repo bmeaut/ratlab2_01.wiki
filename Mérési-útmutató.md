@@ -88,10 +88,10 @@ A feladatok kiindulási kódjait különböző branch-ekről kell majd merge-öl
 A 2. feladat végéig TODO jelölések jelölik a kitöltendő rövid kódrészleteket,
 utána viszont már teljes függvényeket, illetve forrásfájlokat kell megírnotok.
 
-A laborgépeken Visual Studiot használunk a kód fordítására és Git Bash-t a
-futtatásra, illetve a githez.
-Lehet saját gépet és tetszőleges fejlesztőkörnyezetet használni, de
-igyekezzetek standard nyelvi elemeket használni.
+A laborgépeken Visual Studiot használunk a kód fordítására és Git Bash-t vagy
+Powershellt a futtatásra, illetve a githez.  Lehet saját gépet és tetszőleges
+fejlesztőkörnyezetet használni, de igyekezzetek standard nyelvi elemeket
+használni.
 
 ## Projekt létrehozása
 
@@ -244,9 +244,14 @@ status` első sora megmondja az aktuális branch-et).
 ## 2. feladat: Coordinate típus
 
 Menj vissza a master branch-re és ne hozz létre több lokális branch-et.
+
+### Visual Studio projekt létrehozása
+
 A mérés további részében C++-ban fogunk fejleszteni Visual Studioban.  A gitet
-továbbra is Git Bash-ban használjuk.  Merge-öld a `task2-start` branch-et, ezen
-található a kiindulási kód.  Négy új fájl érkezett:
+továbbra is Git Bash-ban használjuk.  Hozz létre egy új üres C++ projektet,
+amibe a verziókövetőből érkező fájlokat Existing File-ként fogjuk hozzáadni.
+Merge-öld a `task2-start` branch-et, ezen található a kiindulási kód.  Négy új
+fájl érkezett:
 
 1. `coordinate.h`: `Coordinate` osztály definíciója,
 1. `coordinate.cpp`: a `Coordinate` metódusainak váza,
@@ -254,8 +259,11 @@ található a kiindulási kód.  Négy új fájl érkezett:
 1. `coordinates.txt`: beolvasandó koordináták.
 
 Visual Studioban add hozzá az új fájlokat a projekthez (Files jobb klikk, Add /
-Existing Item).  Tanulmányozd az osztályt és a használatát is.  Töltsd ki a
-hiányzó részeket és fordítsd le a programot.
+Existing Item).  Tanulmányozd az osztályt és a használatát is. Nézd meg, hogy
+épülnek fel a .h és a .cpp fájlok. [Itt](https://prog2.cppftw.org/ea02/#6)
+találsz egy emlékeztetőt.
+
+Töltsd ki a hiányzó részeket és fordítsd le a programot.
 
 Git Bash-ban próbáld ki a programot:
 
@@ -263,11 +271,11 @@ Git Bash-ban próbáld ki a programot:
 
 **TAG** commitold a megoldást és lásd el a `task2-1-solution` taggel.
 
-Merge-öld a `aut/task2-distance` branch-et. Nézd meg a módosításokat a
-`task2.cpp` fájlban. Készítsd el a `Coordinate::distance` függvényt, ami két
-koordináta távolságát kiszámolja. A függvénynek két verziója legyen:
-tagfüggvény és globális függvény. Kerüld a kódismétlést. Csak a
-`coordinate.cpp` fájlt módosítsd.
+Merge-öld a `aut/task2-distance` branch-et. A `coordinate.h`-ban lehet
+conflict, ezt oldd fel kézzel.  Nézd meg a módosításokat a `task2.cpp` fájlban.
+Készítsd el a `Coordinate::distance` függvényt, ami két koordináta távolságát
+kiszámolja. A függvénynek két verziója legyen: tagfüggvény és globális
+függvény. Kerüld a kódismétlést. Csak a `coordinate.cpp` fájlt módosítsd.
 
 **TAG** commitold a megoldást és lásd el a `task2-2-solution` taggel.
 
@@ -277,7 +285,11 @@ Merge-öld a `task3-start` branch-et. Három új fájlt kapsz, ezeket add hozzá
 solutionhöz:
 
 1. `sphere.h`: a `Sphere` osztály definíciója. Ez lesz a `Star` és később a
-   `Planet` ősosztálya. Ezt az osztályt nem kell módosítanod.
+   `Planet` ősosztálya. Ezt az osztályt nem kell módosítanod. A `Sphere`
+   osztályban találsz több konstruktort is, amiknek megírását a fordítóra
+   bízzuk az ún. _explicitly-defaulted constructor_ új nyelvi elemmel. A
+   `=default;` azt fejezi ki, hogy a fordító által generált konstruktor
+   implementáció megfelel az igényeinknek.
 1. `task3.cpp`: a 2. feladat main függvénye. Mivel csak egy `main` függvény
    lehet egy projektben, a `task2.cpp`-ben nevezd át a main függvényt
    `main_task1`-re,
@@ -299,7 +311,9 @@ semmit, akkor az elemekre definiált `<` operátort próbálja használni vagyis
 számokra nagyság szerinti rendezést kapnánk. A `Star` típusra ez jelenleg nincs
 definiálva az `operator<`. Két választásunk van: készítünk egy < operátort, ami
 két csillag közül mondja meg, hogy melyik van előbb a sorban, vagy megadunk egy
-összehasonlítófüggvényt, ahogy a példában is látható.
+összehasonlítófüggvényt, ahogy a példában is látható. Az első példában a lambda
+függvény explicit megadja a paraméterek típusát (`const Star&`), azonban ez
+sokszor auto-re cserélhető.
 
 Rendezd más módokon is a csillagokat:
 
@@ -344,6 +358,29 @@ bolygója van a csillaghoz tartozó naprendszernek.
 Készíts `Star` metódust, ami kiszámolja a csillaghoz tartozó naprendszer
 átmérőjét. Ügyelj arra, hogy már nem létező bolygókat ne vegyen figyelembe.
 
+Adj hozzá egy `describeOrbit` metódust a `Star`-hoz, ami leírja a
+csillagrendszert a következő adatokkal:
+
+- átmérő
+- bolygók listája (koordináták nélkül) a csillagtól távolodó sorrendben
+- a bolygók mellett érdemes jelölni, hogy melyik lakható, pl. Bolygo (h)
+- a napok relatív hossza. 1 a legrövidebb nap a rendszerben, ennek többszörösei
+  a több. Ha pl. a legrövidebb nap nominálisan 1000 perc, a második legrövidebb
+  1500 perc, a relatív hosszok 1.0 és 1.5
+- amit még hasznosnak gondoltok
+
 Mutasd be az elkészített függvények használatát a mainben.
 
 **TAG** commitold a megoldást és lásd el a `task4-solution` taggel.
+
+# Érdekességek
+
+[A Visual Git Reference](https://marklodato.github.io/visual-git-guide/index-en.html)
+
+[Move smart pointers in and out functions in modern C++](https://www.internalpointers.com/post/move-smart-pointers-and-out-functions-modern-c)
+
+[C++ rvalue references and move semantics for beginners](https://www.internalpointers.com/post/c-rvalue-references-and-move-semantics-beginners)
+
+[A beginner's look at smart pointers in modern C++](https://www.internalpointers.com/post/beginner-s-look-smart-pointers-modern-c)
+
+
