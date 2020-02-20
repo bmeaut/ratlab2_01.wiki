@@ -93,22 +93,12 @@ Powershellt a futtatásra, illetve a githez.  Lehet saját gépet és tetszőleg
 fejlesztőkörnyezetet használni, de igyekezzetek standard nyelvi elemeket
 használni.
 
-## Projekt létrehozása
-
-Hozz létre egy üres, verziókövetett C++ projektet `planets` néven. 
-
-1. New Project
-2. Visual C++ / General / Empty Project
-3. Add to Source Control bepipálva
-4. Create new directory for solution bepipálva.
-
-Az új projekt mappája egyben egy git repo is lesz, amit Git Bash-ban
-ellenőrizni is tudsz a `git status` paranccsal (ezt amúgy is érdemes gyakran
-kiadni és a kimenetet figyelmesen elolvasni).
-
 ## 1. feladat. Git
 
 ## Git konfigurálása
+
+Hozzatok létre egy üres git repót a `git init` paranccsal egy új mappában (a
+neve mindegy).
 
 A következő lépés a git konfigurálása. Minden opciót megadhatunk globális vagy
 repository-szinten a `--global` kapcsoló elhagyásával. A paraméterek
