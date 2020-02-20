@@ -64,8 +64,8 @@ használható ez a [Cpp
 segédlet](https://github.com/bmeaut/ratlab2_01/wiki/Git-%C3%A9s-Cpp-seg%C3%ADts%C3%A9g)
 valamint bármilyen online segítség (Stackoverflow stb.).
 
-Mérési jegyzőkönyvet nem kell készíteni.
-A git repositoryt egy .zip fájlba csomagolva az AUT portálra kell feltölteni.
+Mérési jegyzőkönyvet nem kell készíteni.  A .git mappát (és semmi mást!) egy
+.zip fájlba csomagolva az AUT portálra kell feltölteni.
 
 # Általános információk
 
