@@ -264,14 +264,13 @@ Git Bash-ban próbáld ki a programot:
 Merge-öld a `aut/task2-distance` branch-et. A `coordinate.h`-ban lehet
 conflict, ezt oldd fel kézzel.  Nézd meg a módosításokat a `task2.cpp` fájlban.
 Készítsd el a `Coordinate::distance` függvényt, ami két koordináta távolságát
-kiszámolja. A függvénynek két verziója legyen: tagfüggvény és globális
-függvény. Kerüld a kódismétlést. Csak a `coordinate.cpp` fájlt módosítsd.
+kiszámolja. Csak a `coordinate.cpp` fájlt módosítsd.
 
 **TAG** commitold a megoldást és lásd el a `task2-2-solution` taggel.
 
 ## 3. feladat: Star típus
 
-Merge-öld a `task3-start` branch-et. Három új fájlt kapsz, ezeket add hozzá a
+Merge-öld a `task3-start` branch-et. Öt új fájlt kapsz, ezeket add hozzá a
 solutionhöz:
 
 1. `sphere.h`: a `Sphere` osztály definíciója. Ez lesz a `Star` és később a
@@ -284,6 +283,8 @@ solutionhöz:
    lehet egy projektben, a `task2.cpp`-ben nevezd át a main függvényt
    `main_task1`-re,
 1. `stars.txt`: csillagok listája.
+1. `star.h`: üres header fájl
+1. `star.cpp`: üres cpp fájl
 
 Hozz létre egy új osztályt `Star` néven (`star.h`, `star.cpp`). A `Star` a
 `Sphere` leszármazottja, egyetlen extra attribútuma a típus, amit egy karakter,
@@ -329,6 +330,8 @@ Készíts egy `Planet` típust, ami a `Sphere`-ből származik le és az extra
 attribútumai egy nap hossza percben mérve (lengthOfDay), és az, hogy a bolygó
 lakható-e (habitable). Készíts konstruktort, ami egy stringből inicializálja 
 a bolygót. A formátum a `planets.txt`-ből kiolvasható.
+
+**FONTOS** Ne felejtsd el az új fájlokat verziókövetni (`git add`).
 
 A mainben cseréld le a csillagok tárolását `std::shared_ptr` (`#include
 <memory>`)-eket tartalmazó vectorra és használd a `make_shared` függvényt a
