@@ -130,7 +130,7 @@ A következő paramétereket állítsd be:
 
 Ebben a feladatban egy egyszerű merge conflictot fogunk kézzel feloldani.
 Visual Studiora egyelőre nincs szükség. Hozz létre egy új szöveges fájlt a
-`planets` repo főkönyvtárában `yoda.txt` néven az alábbi tartalommal:
+saját repód főkönyvtárában `yoda.txt` néven az alábbi tartalommal:
 
 ~~~
 "Do.
@@ -257,7 +257,7 @@ Töltsd ki a hiányzó részeket és fordítsd le a programot.
 
 Git Bash-ban próbáld ki a programot:
 
-    Debug\planets.exe <path to coordinates.txt>
+    Debug\projectname.exe <path to coordinates.txt>
 
 **TAG** commitold a megoldást és lásd el a `task2-1-solution` taggel.
 
